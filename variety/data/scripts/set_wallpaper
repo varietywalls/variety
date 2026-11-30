@@ -55,6 +55,7 @@ detect_desktop() {
         *"fluxbox"*) echo "fluxbox" ;;
         *"sway"*) echo "sway" ;;
         *"hyprland"*) echo "hyprland" ;;
+        *"niri"*) echo "niri" ;;
         *"enlightenment"* | *"moksha"*) echo "enlightenment" ;;
         *) echo "$XDG_CURRENT_DESKTOP" | tr '[:upper:]' '[:lower:]' ;;
         esac
@@ -68,7 +69,9 @@ detect_desktop() {
 }
 
 wlroots_set() {
-    if pgrep wpaperd --quiet; then
+    if pgrep -x noctalia >/dev/null 2>&1; then
+        noctalia msg wallpaper-set "$WP"
+    elif pgrep wpaperd --quiet; then
         wpaperctl set "$WP"
     elif pgrep awww-daemon --quiet; then
         awww img "$WP"
@@ -309,6 +312,9 @@ elif [ "$DE" == "hyprland" ]; then
             hyprctl notify 3 10000 0 "Variety could not detect a program to change the background"
         fi
     fi
+
+elif [ "$DE" == "niri" ]; then
+    wlroots_set
 
 elif [ "$DE" == "trinity" ]; then
     # trinity

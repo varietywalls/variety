@@ -56,6 +56,10 @@ elif [ "$XDG_CURRENT_DESKTOP" == "Trinity" ]; then
 elif [ "$XDG_CURRENT_DESKTOP" == "COSMIC" ]; then
         grep -oP '(?<=source: Path\(")(.+)(?="\))' ~/.config/cosmic/com.system76.CosmicBackground/v1/all
 
+# Noctalia shell (niri, hyprland, sway, etc.)
+elif pgrep -x noctalia >/dev/null 2>&1; then
+        noctalia msg wallpaper-get 2>/dev/null
+
 # All above fails => fallback to the Gnome 3 way
 else
         gsettings get org.gnome.desktop.background picture-uri
