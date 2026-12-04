@@ -54,6 +54,7 @@ detect_desktop() {
         *"lxde"*) echo "lxde" ;;
         *"lxqt"*) echo "lxqt" ;;
         *"mate"*) echo "mate" ;;
+        *"niri"*) echo "niri" ;;
         *"sway"*) echo "sway" ;;
         *"trinity"*) echo "trinity" ;;
         *"unity"*) echo "unity" ;;
@@ -70,7 +71,9 @@ detect_desktop() {
 }
 
 wlroots_set() {
-    if pgrep wpaperd --quiet; then
+    if pgrep -x noctalia >/dev/null 2>&1; then
+        noctalia msg wallpaper-set "$WP"
+    elif pgrep wpaperd --quiet; then
         wpaperctl set "$WP"
     elif pgrep awww-daemon --quiet; then
         awww img "$WP"
@@ -322,6 +325,10 @@ hyprland)
             hyprctl notify 3 10000 0 "Variety could not detect a program to change the background"
         fi
     fi
+    ;;
+
+niri)
+    wlroots_set
     ;;
 
 trinity)
