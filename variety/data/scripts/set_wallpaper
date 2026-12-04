@@ -43,6 +43,7 @@ detect_desktop() {
         *"budgie"*) echo "budgie" ;;
         *"cinnamon"*) echo "cinnamon" ;;
         *"cosmic"*) echo "cosmic" ;;
+        *"cutefish"*) echo "cutefish" ;;
         *"deepin"*) echo "deepin" ;;
         *"enlightenment"* | *"moksha"*) echo "enlightenment" ;;
         *"fluxbox"*) echo "fluxbox" ;;
@@ -367,6 +368,18 @@ cosmic)
         -e 's,source: Path\(".+"\),source: Path("'"$WP"'"),gm' \
         -e 's,source: Color\(.+\),source: Path("'"$WP"'"),gm' \
         "$COSMIC_BG"
+    ;;
+
+cutefish)
+    # Cutefish OS
+    # Uses the session D-Bus Appearance service (org.cutefish.Services) to set the wallpaper.
+    if command -v dbus-send >/dev/null 2>&1; then
+        dbus-send --session --type=method_call \
+            --dest=org.cutefish.Services \
+            /org/cutefish/Services/Appearance \
+            org.cutefish.Services.Appearance.setWallpaper \
+            string:"$WP" 2>/dev/null
+    fi
     ;;
 
 *)
