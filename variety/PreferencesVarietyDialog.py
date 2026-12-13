@@ -48,7 +48,7 @@ random.seed()
 logger = logging.getLogger("variety")
 
 SLIDESHOW_PAGE_INDEX = 4
-DONATE_PAGE_INDEX = 10
+DONATE_PAGE_INDEX = 11
 
 
 class PreferencesVarietyDialog(PreferencesDialog):
@@ -129,6 +129,8 @@ class PreferencesVarietyDialog(PreferencesDialog):
 
             self.options = Options()
             self.options.read()
+
+            self.reload_excluded()
 
             self.ui.autostart.set_active(os.path.isfile(get_autostart_file_path()))
 
@@ -930,6 +932,95 @@ class PreferencesVarietyDialog(PreferencesDialog):
         self.hide()
         self.parent.trigger_download()
         self.on_destroy()
+
+    def reload_excluded(self):
+        """Fills the Excluded tab from the saved list, discarding any unapplied edits."""
+        self.ui.excluded_model.clear()
+        for path in self.parent.get_excluded():
+            self.ui.excluded_model.append([path])
+        self.ui.excluded_apply.set_sensitive(False)
+        self.on_excluded_selection_changed()
+
+    def _excluded_paths(self):
+        return [row[0] for row in self.ui.excluded_model]
+
+    def _excluded_dirty(self):
+        self.ui.excluded_apply.set_sensitive(True)
+
+    def _choose_excluded_images(self, title, accept_label, multiple, current=None):
+        chooser = Gtk.FileChooserDialog(
+            title,
+            parent=self,
+            action=Gtk.FileChooserAction.OPEN,
+            buttons=[_("Cancel"), Gtk.ResponseType.CANCEL, accept_label, Gtk.ResponseType.OK],
+        )
+        self.dialog = chooser
+        PreferencesVarietyDialog.add_image_preview(chooser)
+        chooser.set_select_multiple(multiple)
+        chooser.set_local_only(True)
+        if current:
+            chooser.set_filename(current)
+        image_filter = Gtk.FileFilter()
+        image_filter.set_name(_("Images"))
+        for ext in ["jpg", "jpeg", "png", "bmp", "tiff", "svg"]:
+            image_filter.add_pattern("*." + ext)
+            image_filter.add_pattern("*." + ext.upper())
+        chooser.add_filter(image_filter)
+        try:
+            if chooser.run() == Gtk.ResponseType.OK:
+                return list(chooser.get_filenames())
+            return []
+        finally:
+            self.dialog = None
+            chooser.destroy()
+
+    def on_excluded_add_clicked(self, widget=None):
+        existing = set(self._excluded_paths())
+        added = False
+        for path in self._choose_excluded_images(_("Exclude Images"), _("Exclude"), True):
+            path = os.path.normpath(path)
+            if path not in existing:
+                self.ui.excluded_model.append([path])
+                existing.add(path)
+                added = True
+        if added:
+            self._excluded_dirty()
+
+    def on_excluded_edit_clicked(self, widget=None):
+        model, paths = self.ui.excluded_selection.get_selected_rows()
+        if len(paths) != 1:
+            return
+        row = model[paths[0]]
+        chosen = self._choose_excluded_images(_("Edit Excluded Image"), _("OK"), False, row[0])
+        if chosen:
+            new_path = os.path.normpath(chosen[0])
+            if new_path != row[0]:
+                if new_path in self._excluded_paths():
+                    # already listed elsewhere - just drop the edited entry
+                    model.remove(model.get_iter(paths[0]))
+                else:
+                    row[0] = new_path
+                self._excluded_dirty()
+
+    def on_excluded_remove_clicked(self, widget=None):
+        model, paths = self.ui.excluded_selection.get_selected_rows()
+        # remove from the end so that earlier paths stay valid
+        for path in sorted(paths, reverse=True):
+            model.remove(model.get_iter(path))
+        if paths:
+            self._excluded_dirty()
+
+    def on_excluded_apply_clicked(self, widget=None):
+        self.parent.set_excluded(self._excluded_paths())
+        self.ui.excluded_apply.set_sensitive(False)
+
+    def on_excluded_row_activated(self, tree_view=None, path=None, column=None):
+        self.on_excluded_edit_clicked()
+
+    def on_excluded_selection_changed(self, widget=None):
+        count = self.ui.excluded_selection.count_selected_rows()
+        self.ui.excluded_edit.set_sensitive(count == 1)
+        self.ui.excluded_remove.set_sensitive(count > 0)
 
     def on_save_clicked(self, widget):
         self.delayed_apply()

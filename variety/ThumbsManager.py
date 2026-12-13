@@ -203,6 +203,15 @@ class ThumbsManager:
         trash_item.connect("activate", _trash)
         menu.append(trash_item)
 
+        exclude_item = Gtk.MenuItem(_("_Exclude Image"))
+        exclude_item.set_use_underline(True)
+
+        def _exclude(widget):
+            self.parent.exclude_image(widget, file)
+
+        exclude_item.connect("activate", _exclude)
+        menu.append(exclude_item)
+
         focus = Gtk.MenuItem(_("Where is it from?"))
         focus.set_sensitive(self.parent.get_source(file) is not None)
 
