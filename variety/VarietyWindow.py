@@ -1343,6 +1343,20 @@ class VarietyWindow(Gtk.Window):
             return cmd
         return "convert"
 
+    @staticmethod
+    def run_magick(cmd):
+        """Runs an ImageMagick command. Returns the CompletedProcess, or None if the
+        ImageMagick binary could not be found (a warning is logged in that case)."""
+        try:
+            return subprocess.run(cmd, check=False)
+        except FileNotFoundError:
+            logger.warning(
+                lambda: f"Could not find ImageMagick: neither 'magick' nor 'convert' was found "
+                f"(tried to run '{cmd[0]}'). Install ImageMagick to use filters, auto-rotate, "
+                f"display modes and the clock."
+            )
+            return None
+
     def build_imagemagick_filter_cmd(self, filename, target_file):
         if not self.filters:
             return None
@@ -1470,11 +1484,11 @@ class VarietyWindow(Gtk.Window):
 
                     cmd = self.build_imagemagick_filter_cmd(to_set, target_file)
                     if cmd:
-                        result = subprocess.run(cmd, check=False)
-                        if result.returncode == 0:
+                        result = self.run_magick(cmd)
+                        if result and result.returncode == 0:
                             to_set = target_file
                             self.post_filter_filename = to_set
-                        else:
+                        elif result:
                             logger.warning(
                                 lambda: "Could not execute filter magick command. "
                                 f"Missing ImageMagick or bad filter defined? Exit code: {result.returncode}"
@@ -1496,10 +1510,10 @@ class VarietyWindow(Gtk.Window):
                 cmd = [self.get_magick_cmd(), to_set, "-auto-orient", target_file]
                 logger.info(lambda: f"ImageMagick auto-rotate cmd: {cmd}")
 
-                result = subprocess.run(cmd, check=False)
-                if result.returncode == 0:
+                result = self.run_magick(cmd)
+                if result and result.returncode == 0:
                     to_set = target_file
-                else:
+                elif result:
                     logger.warning(
                         lambda: "Could not execute auto-orient magick command. "
                         f"Missing ImageMagick? Exit code: {result.returncode}"
@@ -1537,13 +1551,14 @@ class VarietyWindow(Gtk.Window):
                 cmd = [self.get_magick_cmd(), to_set, *shlex.split(mode_data.imagemagick_cmd), target_file]
                 logger.info(lambda: f"ImageMagick display mode cmd: {cmd}")
 
-                result = subprocess.run(cmd, check=False)
-                if result.returncode == 0:
+                result = self.run_magick(cmd)
+                if result and result.returncode == 0:
                     return target_file, mode
-                logger.warning(
-                    lambda: "Could not execute auto-orient magick command. "
-                    f"Missing ImageMagick? Exit code: {result.returncode}"
-                )
+                if result:
+                    logger.warning(
+                        lambda: "Could not execute display mode magick command. "
+                        f"Missing ImageMagick? Exit code: {result.returncode}"
+                    )
                 return to_set, "os"
             return to_set, mode
         except Exception:
@@ -1576,10 +1591,10 @@ class VarietyWindow(Gtk.Window):
                     self.wallpaper_folder, "wallpaper-clock-%s.jpg" % Util.random_hash()
                 )
                 cmd = self.build_imagemagick_clock_cmd(to_set, target_file)
-                result = subprocess.run(cmd, check=False)
-                if result.returncode == 0:
+                result = self.run_magick(cmd)
+                if result and result.returncode == 0:
                     to_set = target_file
-                else:
+                elif result:
                     logger.warning(
                         lambda: "Could not execute clock magick command. "
                         f"Missing ImageMagick or bad filter defined? Exit code: {result.returncode}"
