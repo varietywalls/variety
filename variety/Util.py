@@ -854,7 +854,7 @@ class Util:
 
     @staticmethod
     def superuser_exec(*command_args):
-        logger.warning(lambda: "Executing as superuser: %s" % command_args)
+        logger.warning(lambda: "Executing as superuser: %s" % (command_args,))
         subprocess.check_call(["pkexec"] + list(command_args))
 
     @staticmethod
