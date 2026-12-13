@@ -98,10 +98,13 @@ class Indicator:
         self.move_to_favorites.set_visible(False)
         self.menu.append(self.move_to_favorites)
 
-        self.trash = Gtk.MenuItem(_("Delete to _Trash"))
-        self.trash.set_use_underline(True)
-        self.trash.connect("activate", window.move_to_trash)
-        self.menu.append(self.trash)
+        self.exclude = Gtk.MenuItem(_("_Exclude Image"))
+        self.exclude.set_use_underline(True)
+        self.exclude.set_tooltip_text(
+            _("Never show this image again (it stays on disk; see Preferences > Excluded)")
+        )
+        self.exclude.connect("activate", window.exclude_image)
+        self.menu.append(self.exclude)
 
         self.menu.append(Gtk.SeparatorMenuItem.new())
 
@@ -125,6 +128,12 @@ class Indicator:
 
         self.fast_forward.connect("activate", _fast_forward)
         self.image_menu.append(self.fast_forward)
+
+        self.trash = Gtk.MenuItem(_("Delete to _Trash"))
+        self.trash.set_use_underline(True)
+        self.trash.connect("activate", window.move_to_trash)
+        self.image_menu.append(Gtk.SeparatorMenuItem.new())
+        self.image_menu.append(self.trash)
 
         self.image_menu.append(Gtk.SeparatorMenuItem.new())
         self.scroll_tip = Gtk.MenuItem(_("Tip: Scroll wheel over icon\nfor Next and Previous"))

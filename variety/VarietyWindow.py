@@ -137,6 +137,7 @@ class VarietyWindow(Gtk.Window):
         self.events = []
 
         self.prepared = []
+        self.excluded = frozenset()
         self.prepared_cleared = False
         self.prepared_lock = threading.Lock()
 
@@ -166,6 +167,7 @@ class VarietyWindow(Gtk.Window):
         self.create_downloaders_cache()
         self.reload_config(is_on_start=True, first_run_internet_enabled=first_run_internet_enabled)
         self.load_banned()
+        self.load_excluded()
         self.load_last_change_time()
         self.update_indicator(auto_changed=False)
 
@@ -655,6 +657,87 @@ class VarietyWindow(Gtk.Window):
         except Exception:
             logger.info(lambda: "Missing or invalid banned URLs list, no URLs will be banned")
 
+    @staticmethod
+    def _normalize_excluded_path(path):
+        return os.path.normpath(os.path.expanduser(path.strip()))
+
+    def load_excluded(self):
+        """Loads the list of excluded image paths and removes them from all queues."""
+        excluded = set()
+        try:
+            with open(os.path.join(self.config_folder, "excluded.txt"), encoding="utf8") as f:
+                for line in f:
+                    if line.strip():
+                        excluded.add(self._normalize_excluded_path(line))
+        except FileNotFoundError:
+            logger.info(lambda: "No excluded images list yet, no images are excluded")
+        except Exception:
+            logger.exception(lambda: "Could not read the excluded images list")
+        self.excluded = frozenset(excluded)
+        self.remove_excluded_from_queues()
+
+    def save_excluded(self):
+        try:
+            path = os.path.join(self.config_folder, "excluded.txt")
+            with open(path + ".tmp", "w", encoding="utf8") as f:
+                for file in sorted(self.excluded):
+                    f.write(file + "\n")
+            os.replace(path + ".tmp", path)
+        except Exception:
+            logger.exception(lambda: "Could not save the excluded images list")
+
+    def is_excluded(self, file):
+        if not self.excluded or not file:
+            return False
+        return self._normalize_excluded_path(file) in self.excluded
+
+    def get_excluded(self):
+        return sorted(self.excluded)
+
+    def set_excluded(self, paths):
+        """Replaces the whole list of excluded images, saves it and purges the queues."""
+        self.excluded = frozenset(self._normalize_excluded_path(p) for p in paths if p.strip())
+        self.save_excluded()
+        self.remove_excluded_from_queues()
+        self.prepare_event.set()
+
+    def exclude_image(self, widget=None, file=None):
+        try:
+            if not file:
+                file = self.current
+            if not file:
+                return
+
+            self.excluded = self.excluded | {self._normalize_excluded_path(file)}
+            self.save_excluded()
+
+            if self.current == file:
+                self.next_wallpaper(widget)
+
+            self.remove_excluded_from_queues()
+            self.prepare_event.set()
+            self.thumbs_manager.remove_image(file)
+        except Exception:
+            logger.exception(lambda: "Exception in exclude_image")
+
+    def remove_excluded_from_queues(self):
+        if not self.excluded:
+            return
+
+        self.position = max(
+            0, self.position - sum(1 for f in self.used[: self.position] if self.is_excluded(f))
+        )
+        self.used = [f for f in self.used if not self.is_excluded(f)]
+        with self.prepared_lock:
+            self.prepared = [f for f in self.prepared if not self.is_excluded(f)]
+
+        for dl in self.downloaders:
+            unseen = dl.state.get("unseen_downloads", [])
+            remaining = [f for f in unseen if not self.is_excluded(f)]
+            if len(remaining) != len(unseen):
+                dl.state["unseen_downloads"] = remaining
+                dl.save_state()
+
     def start_clock_thread(self):
         if not self.clock_thread and self.options.clock_enabled:
             self.clock_event = threading.Event()
@@ -815,6 +898,8 @@ class VarietyWindow(Gtk.Window):
                     # delay enabling Trash if auto_changed
                     self.ind.trash.set_visible(bool(file))
                     self.ind.trash.set_sensitive(deleteable and not auto_changed)
+                    self.ind.exclude.set_visible(bool(file))
+                    self.ind.exclude.set_sensitive(bool(file) and not auto_changed)
 
                     self.update_favorites_menuitems(self.ind, auto_changed, favs_op)
 
@@ -908,6 +993,7 @@ class VarietyWindow(Gtk.Window):
                 def update_file_operations():
                     for i in range(5):
                         self.ind.trash.set_sensitive(deleteable)
+                        self.ind.exclude.set_sensitive(bool(file))
                         self.ind.copy_to_favorites.set_sensitive(favs_op in ("copy", "both"))
                         self.ind.move_to_favorites.set_sensitive(favs_op in ("move", "both"))
 
@@ -1257,6 +1343,20 @@ class VarietyWindow(Gtk.Window):
             return cmd
         return "convert"
 
+    @staticmethod
+    def run_magick(cmd):
+        """Runs an ImageMagick command. Returns the CompletedProcess, or None if the
+        ImageMagick binary could not be found (a warning is logged in that case)."""
+        try:
+            return subprocess.run(cmd, check=False)
+        except FileNotFoundError:
+            logger.warning(
+                lambda: f"Could not find ImageMagick: neither 'magick' nor 'convert' was found "
+                f"(tried to run '{cmd[0]}'). Install ImageMagick to use filters, auto-rotate, "
+                f"display modes and the clock."
+            )
+            return None
+
     def build_imagemagick_filter_cmd(self, filename, target_file):
         if not self.filters:
             return None
@@ -1384,11 +1484,11 @@ class VarietyWindow(Gtk.Window):
 
                     cmd = self.build_imagemagick_filter_cmd(to_set, target_file)
                     if cmd:
-                        result = subprocess.run(cmd, check=False)
-                        if result.returncode == 0:
+                        result = self.run_magick(cmd)
+                        if result and result.returncode == 0:
                             to_set = target_file
                             self.post_filter_filename = to_set
-                        else:
+                        elif result:
                             logger.warning(
                                 lambda: "Could not execute filter magick command. "
                                 f"Missing ImageMagick or bad filter defined? Exit code: {result.returncode}"
@@ -1410,10 +1510,10 @@ class VarietyWindow(Gtk.Window):
                 cmd = [self.get_magick_cmd(), to_set, "-auto-orient", target_file]
                 logger.info(lambda: f"ImageMagick auto-rotate cmd: {cmd}")
 
-                result = subprocess.run(cmd, check=False)
-                if result.returncode == 0:
+                result = self.run_magick(cmd)
+                if result and result.returncode == 0:
                     to_set = target_file
-                else:
+                elif result:
                     logger.warning(
                         lambda: "Could not execute auto-orient magick command. "
                         f"Missing ImageMagick? Exit code: {result.returncode}"
@@ -1451,13 +1551,14 @@ class VarietyWindow(Gtk.Window):
                 cmd = [self.get_magick_cmd(), to_set, *shlex.split(mode_data.imagemagick_cmd), target_file]
                 logger.info(lambda: f"ImageMagick display mode cmd: {cmd}")
 
-                result = subprocess.run(cmd, check=False)
-                if result.returncode == 0:
+                result = self.run_magick(cmd)
+                if result and result.returncode == 0:
                     return target_file, mode
-                logger.warning(
-                    lambda: "Could not execute auto-orient magick command. "
-                    f"Missing ImageMagick? Exit code: {result.returncode}"
-                )
+                if result:
+                    logger.warning(
+                        lambda: "Could not execute display mode magick command. "
+                        f"Missing ImageMagick? Exit code: {result.returncode}"
+                    )
                 return to_set, "os"
             return to_set, mode
         except Exception:
@@ -1490,10 +1591,10 @@ class VarietyWindow(Gtk.Window):
                     self.wallpaper_folder, "wallpaper-clock-%s.jpg" % Util.random_hash()
                 )
                 cmd = self.build_imagemagick_clock_cmd(to_set, target_file)
-                result = subprocess.run(cmd, check=False)
-                if result.returncode == 0:
+                result = self.run_magick(cmd)
+                if result and result.returncode == 0:
                     to_set = target_file
-                else:
+                elif result:
                     logger.warning(
                         lambda: "Could not execute clock magick command. "
                         f"Missing ImageMagick or bad filter defined? Exit code: {result.returncode}"
@@ -1601,13 +1702,15 @@ class VarietyWindow(Gtk.Window):
         all_images = list(
             Util.list_files(self.individual_images, self.folders, Util.is_image, max_files=10000)
         )
+        all_images = [f for f in all_images if not self.is_excluded(f)]
         self.image_count = len(all_images)
 
         # add just the first image of each album to the selection,
         # otherwise albums will get an enormous part of the screentime, as they act as
         # "black holes" - once we start them, we stay there until done
         for album in self.albums:
-            all_images.append(album["images"][0])
+            if not self.is_excluded(album["images"][0]):
+                all_images.append(album["images"][0])
 
         random.shuffle(all_images)
         return all_images[:count]
@@ -1724,7 +1827,11 @@ class VarietyWindow(Gtk.Window):
                             self.prepared.insert(0, unseen)
 
                     for prep in self.prepared:
-                        if prep != self.current and os.access(prep, os.R_OK):
+                        if (
+                            prep != self.current
+                            and not self.is_excluded(prep)
+                            and os.access(prep, os.R_OK)
+                        ):
                             img = prep
                             try:
                                 self.prepared.remove(img)
@@ -1858,6 +1965,9 @@ class VarietyWindow(Gtk.Window):
 
     def image_ok(self, img, fuzziness):
         try:
+            if self.is_excluded(img):
+                return False
+
             if Util.is_animated_gif(img):
                 return False
 
