@@ -781,7 +781,9 @@ class Util:
 
     @staticmethod
     def file_in(file, folder):
-        return os.path.normpath(file).startswith(os.path.normpath(folder))
+        file = os.path.normpath(file)
+        folder = os.path.normpath(folder)
+        return file == folder or file.startswith(folder.rstrip(os.sep) + os.sep)
 
     @staticmethod
     def same_file_paths(f1, f2):

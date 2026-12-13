@@ -88,9 +88,13 @@ class ImageFetcher:
                 cd = r.headers["content-disposition"]
                 cd_name = ImageFetcher.extract_filename_from_content_disposition(cd)
                 if cd_name:
-                    local_name = cd_name
+                    # the server controls this name: strip any directories and unsafe chars
+                    local_name = Util.get_local_name(cd_name)
 
             filename = os.path.join(to_folder, local_name)
+            if not Util.file_in(filename, to_folder) or Util.same_file_paths(filename, to_folder):
+                logger.warning(lambda: "Refusing to save %s outside of %s" % (filename, to_folder))
+                return None
             if os.path.exists(filename):
                 m = Util.read_metadata(filename)
                 if m and m.get("imageURL") == url:

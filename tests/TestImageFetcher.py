@@ -17,7 +17,9 @@
 import os
 import os.path
 import shutil
+import tempfile
 import unittest
+from unittest import mock
 
 from variety import Util
 from variety.ImageFetcher import ImageFetcher
@@ -60,6 +62,37 @@ class TestImageFetcher(unittest.TestCase):
         self.assertEqual(
             None, ImageFetcher.extract_filename_from_content_disposition("attachment; a=b")
         )
+
+    def test_fetch_ignores_paths_in_content_disposition(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target_folder = os.path.join(tmp, "fetched")
+            os.makedirs(target_folder)
+            img_path = os.path.join(tmp, "src.png")
+            Image.new("RGB", (500, 500)).save(img_path)
+            with open(img_path, "rb") as f:
+                img_bytes = f.read()
+
+            for cd in [
+                'attachment; filename="../escaped.png"',
+                'attachment; filename="%s/abs.png"' % tmp,
+                "attachment; filename=..",
+            ]:
+                response = mock.Mock(
+                    url="https://example.com/x/pic.png",
+                    headers={"content-type": "image/png", "content-disposition": cd},
+                )
+                response.iter_content.return_value = [img_bytes]
+                with mock.patch(
+                    "variety.ImageFetcher.Util.request", return_value=response
+                ), mock.patch("variety.ImageFetcher.Util.write_metadata"):
+                    f = ImageFetcher.fetch(
+                        "https://example.com/x/pic.png", target_folder, verbose=False
+                    )
+                self.assertIsNotNone(f, cd)
+                self.assertEqual(target_folder, os.path.dirname(f), cd)
+            self.assertEqual(["fetched", "src.png"], sorted(os.listdir(tmp)))
 
     def test_url_ok(self):
         self.assertFalse(ImageFetcher.url_ok("some garbage", False, ["flickr.com", "wallbase.cc"]))
