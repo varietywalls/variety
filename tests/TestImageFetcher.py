@@ -61,6 +61,23 @@ class TestImageFetcher(unittest.TestCase):
             None, ImageFetcher.extract_filename_from_content_disposition("attachment; a=b")
         )
 
+    def test_extract_from_cd_paths(self):
+        """Test that paths inside Content-Disposition are properly sanitized"""
+        f = ImageFetcher.extract_filename_from_content_disposition
+
+        # Absolute paths
+        self.assertEqual("test.png", f('attachment; filename="/etc/test.png"'))
+        self.assertEqual("test.png", f("attachment; filename='/etc/test.png'"))
+        self.assertEqual("test.png", f('attachment; filename=/etc/test.png'))
+        self.assertEqual("foo.jpg", f('attachment; filename=../foo'))
+
+        # Relative paths
+        self.assertEqual("...jpg", f('attachment; filename=..'))
+        self.assertEqual(".jpg", f('attachment; filename=../'))
+        self.assertEqual("..jpg", f('attachment; filename=.'))
+        self.assertEqual(".jpg", f('attachment; filename=./'))
+        self.assertEqual(".jpg", f('attachment; filename=../../'))
+
     def test_url_ok(self):
         self.assertFalse(ImageFetcher.url_ok("some garbage", False, ["flickr.com", "wallbase.cc"]))
         self.assertFalse(ImageFetcher.url_ok("some garbage", True, ["flickr.com", "wallbase.cc"]))
