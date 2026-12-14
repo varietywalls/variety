@@ -15,7 +15,10 @@
 # with this program.  If not, see <http://www.gnu.org/licenses/>.
 ### END LICENSE
 
+import os
 import unittest
+from types import SimpleNamespace
+from unittest import mock
 
 from variety.VarietyWindow import VarietyWindow
 
@@ -26,6 +29,30 @@ class TestVarietyWindow(unittest.TestCase):
         ff = VarietyWindow.replace_clock_filter_offsets(f, 200, 3)
         expected = "-fill '#DDDDDD' -annotate 0x0+300+153 '%H:%M' -pointsize 50 -annotate 0x0+300+103 '%A, %B %d'"
         self.assertEqual(expected, ff)
+
+    def test_filter_placeholders_cannot_inject_args(self):
+        w = SimpleNamespace(filters=["-blur 0x10 -set comment %FILENAME%"])
+        w.get_magick_cmd = lambda: "magick"
+        evil = "/p/a -write /tmp/evil.jpg 'x.jpg"
+        with mock.patch(
+            "variety.VarietyWindow.Util.get_primary_display_size", return_value=(10, 20)
+        ):
+            args = VarietyWindow.build_imagemagick_filter_cmd(w, evil, "/out.jpg")
+        self.assertEqual(
+            [
+                "magick",
+                evil,
+                "-scale",
+                "10x20^",
+                "-blur",
+                "0x10",
+                "-set",
+                "comment",
+                os.path.basename(evil),
+                "/out.jpg",
+            ],
+            args,
+        )
 
 
 if __name__ == "__main__":

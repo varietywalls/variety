@@ -1269,10 +1269,12 @@ class VarietyWindow(Gtk.Window):
         args = [self.get_magick_cmd(), filename, "-scale", f"{w}x{h}^"]
 
         logger.info(lambda: f"Applying filter: {filter_str}")
-        # Replace placeholders BEFORE splitting into a list
-        filter_str = filter_str.replace("%FILEPATH%", filename)
-        filter_str = filter_str.replace("%FILENAME%", os.path.basename(filename))
-        args.extend(shlex.split(filter_str))
+        # Split first, then fill in placeholders per argument, so that spaces or quotes
+        # in a (possibly server-chosen) file name cannot inject extra ImageMagick options
+        for arg in shlex.split(filter_str):
+            arg = arg.replace("%FILEPATH%", filename)
+            arg = arg.replace("%FILENAME%", os.path.basename(filename))
+            args.append(arg)
 
         args.append(target_file)
 
