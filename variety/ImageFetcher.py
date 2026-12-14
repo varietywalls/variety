@@ -91,6 +91,10 @@ class ImageFetcher:
                     local_name = cd_name
 
             filename = os.path.join(to_folder, local_name)
+            if not Util.file_in(filename, to_folder) or Util.same_file_paths(filename, to_folder):
+                logger.warning(lambda: "Refusing to save %s outside of %s" % (filename, to_folder))
+                return None
+
             if os.path.exists(filename):
                 m = Util.read_metadata(filename)
                 if m and m.get("imageURL") == url:
@@ -168,5 +172,7 @@ class ImageFetcher:
                     name = name[1:]
                 if name[-1] in ['"', "'"]:
                     name = name[:-1]
+                # Sanitize the filename to prevent path traversal attacks
+                name = Util.get_local_name(name)
                 return name
         return None
