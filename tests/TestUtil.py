@@ -115,6 +115,18 @@ class TestUtil(unittest.TestCase):
         self.assertTrue(Util.file_in("/a/b/a.txt", "/a/"))
         self.assertTrue(Util.file_in("/a/b/a.txt", "/a/b/"))
         self.assertFalse(Util.file_in("/a/b/a.txt", "/c/"))
+        self.assertTrue(Util.file_in("/a/b", "/a/b"))
+        self.assertTrue(Util.file_in("/a/b/", "/a/b"))
+        self.assertTrue(Util.file_in("/a/b", "/a/b/"))
+        self.assertTrue(Util.file_in("/a/b/", "/a/b/"))
+        self.assertTrue(Util.file_in("/a/b.txt", "/"))
+
+        # Common prefix but not same directory
+        self.assertFalse(Util.file_in("/food", "/foo"))
+        self.assertFalse(Util.file_in("/a/b2/a.txt", "/a/b"))
+
+        # Paths should be resolved
+        self.assertFalse(Util.file_in("/a/b/../c.txt", "/a/b"))
 
     def test_same_file_paths(self):
         self.assertTrue(Util.same_file_paths("/a/../b/c", "/b/c"))

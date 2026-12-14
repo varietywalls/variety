@@ -22,6 +22,7 @@ import hashlib
 import json
 import logging
 import os
+from pathlib import Path
 import random
 import re
 import shutil
@@ -754,7 +755,9 @@ class Util:
 
     @staticmethod
     def file_in(file, folder):
-        return os.path.normpath(file).startswith(os.path.normpath(folder))
+        parent = Path(folder).resolve()
+        child = Path(file).resolve()
+        return child.is_relative_to(parent)
 
     @staticmethod
     def same_file_paths(f1, f2):
