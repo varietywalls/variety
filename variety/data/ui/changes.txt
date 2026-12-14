@@ -1,3 +1,14 @@
+0.9.3
+    SECURITY: Fix path traversal vulnerability via Content-Disposition filenames (#893)
+    SECURITY: Fix injecting ImageMagick args via filename in custom filters
+    Fix #882: XFCE wallpaper flashes on updates
+    Feature #852: add custom quote sources via configurable command (quotes_unix_cmd)
+    Feature #883: add support for niri and Noctalia shell
+    Feature #885: add support for Cutefish
+    Feature #874: add .jxl to known image extensions
+    Add Swedish translations
+    Update Dutch translations
+
 0.9.2
     Fix #870: Translation for the tray icon do not load in packaged installations
     Add Georgian translations
