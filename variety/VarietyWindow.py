@@ -487,8 +487,9 @@ class VarietyWindow(Gtk.Window):
         self.min_width = 0
         self.min_height = 0
         if self.options.min_size_enabled:
-            self.min_width = Gdk.Screen.get_default().get_width() * self.options.min_size // 100
-            self.min_height = Gdk.Screen.get_default().get_height() * self.options.min_size // 100
+            width, height = Util.get_primary_display_size(hidpi_scaled=False)
+            self.min_width = width * self.options.min_size // 100
+            self.min_height = height * self.options.min_size // 100
 
         self.log_options()
 
