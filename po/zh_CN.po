@@ -1,40 +1,79 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Simplified Chinese translation for Variety.
+# Copyright (C) 2012-2026 Peter Levi, James Lu & Variety contributors
+# This file is distributed under the same license as the Variety package.
 #
 # Translators:
 # James Lu <james@overdrivenetworks.com>, 2021
+# k08255-lxm, 2027
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-07-27 21:49-0700\n"
-"PO-Revision-Date: 2021-07-28 05:05+0000\n"
-"Last-Translator: James Lu <james@overdrivenetworks.com>, 2021\n"
-"Language-Team: Chinese (China) (https://www.transifex.com/variety/teams/123174/zh_CN/)\n"
+"Project-Id-Version: Variety 0.9.3\n"
+"Report-Msgid-Bugs-To: https://github.com/varietywalls/variety/issues\n"
+"POT-Creation-Date: 2026-01-02 15:53-0800\n"
+"PO-Revision-Date: 2027-01-01 16:40+0800\n"
+"Last-Translator: k08255-lxm\n"
+"Language-Team: Chinese (China) (https://app.transifex.com/variety/teams/123174/zh_CN/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: ../variety/AddFlickrDialog.py:148
-msgid "No images found"
-msgstr "没有找到图像"
+#: ../variety/display_modes.py:33
+msgid "Controlled by OS settings, not by Variety. Fastest option."
+msgstr "由操作系统设置控制，而非由 Variety 控制。速度最快。"
 
-#: ../variety/FlickrDownloader.py:45
-msgid "Images from Flickr"
-msgstr ""
+#: ../variety/display_modes.py:35
+msgid "Display mode is controlled by your OS Appearance settings and by what is specified in set_wallpaper script for your desktop environment. "
+msgstr "显示模式由操作系统的外观设置以及当前桌面环境对应的 set_wallpaper 脚本共同控制。"
+
+#: ../variety/display_modes.py:42
+msgid "Zoom"
+msgstr "缩放填充"
+
+#: ../variety/display_modes.py:44
+msgid "Image is zoomed in or out so that it fully fills your primary screen. Some parts of the image will be cut out if its resolution is different from the screen's. "
+msgstr "放大或缩小图片以完全铺满主屏幕。如果图片宽高比与屏幕不同，部分边缘会被裁剪。"
+
+#: ../variety/display_modes.py:52
+msgid "Fill with black"
+msgstr "黑边填充"
+
+#: ../variety/display_modes.py:54
+msgid "Image is zoomed in or out so that it fully fits within your primary screen. The rest of the screen is filled with black. "
+msgstr "放大或缩小图片以完整适应主屏幕，屏幕其余空白区域以黑色填充。"
+
+#: ../variety/display_modes.py:61
+msgid "Fill with blur. Slow."
+msgstr "模糊填充（较慢）"
+
+#: ../variety/display_modes.py:63
+msgid "Image is zoomed in or out so that it fully fits within your primary screen. The rest of the screen is a filled with blurred version of the image. "
+msgstr "放大或缩小图片以完整适应主屏幕，屏幕其余空白区域以该图片的模糊效果填充。"
+
+#: ../variety/display_modes.py:70
+msgid "Pick dynamically between Zoom and Fill with black"
+msgstr "在“缩放填充”和“黑边填充”之间动态选择"
+
+#: ../variety/display_modes.py:72
+msgid "Variety picks a good mode depending on image size. Images that are close to the screen proportions use 'Zoom'. Those that are vastly different use 'Fill with black'. "
+msgstr "Variety 会根据图片尺寸自动选择合适的模式：比例接近屏幕的图片使用“缩放填充”，比例差异较大的图片使用“黑边填充”。"
+
+#: ../variety/display_modes.py:80
+msgid "Pick dynamically between Zoom and Fill with blur. Slow."
+msgstr "在“缩放填充”和“模糊填充”之间动态选择（较慢）"
+
+#: ../variety/display_modes.py:82
+msgid "Variety picks a good mode depending on image size. Images that are close to the screen proportions use 'Zoom'. Those that are vastly different use 'Fill with blur'. "
+msgstr "Variety 会根据图片尺寸自动选择合适的模式：比例接近屏幕的图片使用“缩放填充”，比例差异较大的图片使用“模糊填充”。"
 
 #: ../variety/FolderChooser.py:67
 msgid "Choose a folder"
-msgstr "选择一个文件夹"
+msgstr "选择文件夹"
 
-#: ../variety/FolderChooser.py:70 ../variety/PreferencesVarietyDialog.py:588
-#: ../variety/PreferencesVarietyDialog.py:629
+#: ../variety/FolderChooser.py:70 ../variety/PreferencesVarietyDialog.py:613
+#: ../variety/PreferencesVarietyDialog.py:654
 msgid "Cancel"
 msgstr "取消"
 
@@ -48,32 +87,30 @@ msgstr "正在获取"
 
 #: ../variety/ImageFetcher.py:66 ../variety/ImageFetcher.py:76
 #: ../variety/ImageFetcher.py:83 ../variety/ImageFetcher.py:117
-#: ../variety/VarietyWindow.py:2484
+#: ../variety/VarietyWindow.py:2582
 msgid "Not an image"
-msgstr "不是一个图像"
+msgstr "不是有效的图片"
 
 #: ../variety/ImageFetcher.py:123
 msgid "Image too small, ignoring it"
-msgstr "图片太小略过它"
+msgstr "图片尺寸过小，已忽略"
 
 #: ../variety/ImageFetcher.py:148
 #, python-format
 msgid "Sorry, got %s error..."
-msgstr ""
+msgstr "抱歉，遇到 %s 错误..."
 
 #: ../variety/ImageFetcher.py:149
 msgid "This means the link is no longer valid"
-msgstr ""
+msgstr "这表示该链接已失效"
 
 #: ../variety/ImageFetcher.py:153
 msgid "Fetch failed for some reason"
-msgstr "因为某些原因获取失败"
+msgstr "因某些原因获取失败"
 
 #: ../variety/ImageFetcher.py:155
-msgid ""
-"To get more information, please run Variety from terminal with -v option and"
-" retry the action"
-msgstr "要获取更多信息，请在终端中以 -v 参数运行 Variety 然后重试操作"
+msgid "To get more information, please run Variety from terminal with -v option and retry the action"
+msgstr "要获取更多信息，请在终端中使用 -v 参数运行 Variety 并重试此操作"
 
 #: ../variety/indicator.py:63 ../variety/indicator.py:110
 #: ../variety/indicator.py:179
@@ -94,63 +131,63 @@ msgid "Show origin"
 msgstr "显示来源"
 
 #: ../variety/indicator.py:90 ../variety/ThumbsManager.py:177
-#: ../variety/VarietyWindow.py:729
+#: ../variety/VarietyWindow.py:710
 msgid "Copy to _Favorites"
-msgstr "拷贝到收藏夹(_F)"
+msgstr "复制到收藏夹(_F)"
 
-#: ../variety/indicator.py:95 ../variety/VarietyWindow.py:738
-#: ../data/ui/PreferencesVarietyDialog.ui:3289
+#: ../variety/indicator.py:95 ../variety/VarietyWindow.py:719
+#: ../data/ui/PreferencesVarietyDialog.ui:3563
 msgid "Move to Favorites"
 msgstr "移动到收藏夹"
 
 #: ../variety/indicator.py:101 ../variety/ThumbsManager.py:197
 msgid "Delete to _Trash"
-msgstr "移动到回收站(_T)"
+msgstr "移至回收站(_T)"
 
 #: ../variety/indicator.py:120 ../variety/indicator.py:189
 msgid "_Next, skipping forward history"
-msgstr "下一个(_N)，跳过前进历史"
+msgstr "下一个（跳过前进历史）(_N)"
 
 #: ../variety/indicator.py:130
 msgid ""
 "Tip: Scroll wheel over icon\n"
 "for Next and Previous"
 msgstr ""
-"Tip: 在缩略图上滚动滚轮\n"
-"可以向前或向后切换"
+"提示：在托盘图标上滚动滚轮\n"
+"即可切换上一张或下一张壁纸"
 
 #: ../variety/indicator.py:136 ../variety/indicator.py:200
-#: ../variety/VarietyWindow.py:873 ../variety/VarietyWindow.py:895
+#: ../variety/VarietyWindow.py:854 ../variety/VarietyWindow.py:876
 msgid "Pause on current"
 msgstr "暂停自动切换"
 
 #: ../variety/indicator.py:140
 msgid "_Image"
-msgstr "图片"
+msgstr "图片(_I)"
 
 #: ../variety/indicator.py:147 ../variety/ThumbsManager.py:206
 msgid "Where is it from?"
-msgstr ""
+msgstr "查看图片来源"
 
 #: ../variety/indicator.py:151
 msgid "Show without effects"
-msgstr ""
+msgstr "不应用特效显示"
 
 #: ../variety/indicator.py:161
 msgid "Google Image Search"
-msgstr ""
+msgstr "使用 Google 搜图"
 
 #: ../variety/indicator.py:168 ../variety/ThumbsManager.py:169
 msgid "Set EXIF Rating"
-msgstr ""
+msgstr "设置 EXIF 评分"
 
-#: ../variety/indicator.py:206 ../variety/VarietyWindow.py:902
+#: ../variety/indicator.py:206 ../variety/VarietyWindow.py:883
 msgid "Save to Favorites"
-msgstr ""
+msgstr "保存到收藏夹"
 
 #: ../variety/indicator.py:211
 msgid "View Favorites..."
-msgstr ""
+msgstr "查看收藏夹..."
 
 #: ../variety/indicator.py:218
 msgid "Copy to Clipboard"
@@ -158,11 +195,11 @@ msgstr "复制到剪贴板"
 
 #: ../variety/indicator.py:228
 msgid "Google Quote"
-msgstr ""
+msgstr "用 Google 搜索该名言"
 
 #: ../variety/indicator.py:233
 msgid "Google Author"
-msgstr ""
+msgstr "用 Google 搜索该作者"
 
 #: ../variety/indicator.py:240 ../variety/indicator.py:296
 msgid "Preferences..."
@@ -174,15 +211,15 @@ msgstr "关闭"
 
 #: ../variety/indicator.py:255
 msgid "_Quote"
-msgstr ""
+msgstr "名言(_Q)"
 
 #: ../variety/indicator.py:262
 msgid "_History"
-msgstr "历史(_H)"
+msgstr "历史记录(_H)"
 
 #: ../variety/indicator.py:268
 msgid "_Wallpaper Selector"
-msgstr ""
+msgstr "壁纸选择器(_W)"
 
 #: ../variety/indicator.py:276
 msgid "Recent _Downloads"
@@ -190,13 +227,13 @@ msgstr "最近下载(_D)"
 
 #: ../variety/indicator.py:284
 msgid "Start Slideshow"
-msgstr ""
+msgstr "开始幻灯片放映"
 
 #: ../variety/indicator.py:300
 msgid "About"
 msgstr "关于"
 
-#: ../variety/indicator.py:304 ../data/ui/PreferencesVarietyDialog.ui:3991
+#: ../variety/indicator.py:304 ../data/ui/PreferencesVarietyDialog.ui:4410
 msgid "Donate"
 msgstr "捐赠"
 
@@ -206,184 +243,159 @@ msgstr "退出"
 
 #: ../variety/__init__.py:121
 msgid "Terminating signal received, quitting..."
-msgstr "收到退出信号，正在退出"
+msgstr "收到终止信号，正在退出..."
 
-#: ../variety/__init__.py:195
-msgid ""
-"Variety is already running. Sending the command to the running instance."
-msgstr "Variey正在运行. 发送命令到正在运行的实例"
+#: ../variety/__init__.py:218
+msgid "Variety is already running. Sending the command to the running instance."
+msgstr "Variety 已在运行，正在将命令发送到运行中的实例。"
 
-#: ../variety/PreferencesVarietyDialog.py:85
+#: ../variety/PreferencesVarietyDialog.py:88
 msgid " (Profile: {})"
-msgstr ""
+msgstr "（配置方案：{}）"
 
-#: ../variety/PreferencesVarietyDialog.py:87
-#: ../data/ui/PreferencesVarietyDialog.ui:121
+#: ../variety/PreferencesVarietyDialog.py:90
+#: ../data/ui/PreferencesVarietyDialog.ui:122
 msgid "Variety Preferences"
 msgstr "Variety 首选项"
 
-#: ../variety/PreferencesVarietyDialog.py:246
+#: ../variety/PreferencesVarietyDialog.py:258
 msgid "All"
-msgstr ""
+msgstr "全部"
 
-#: ../variety/PreferencesVarietyDialog.py:396
-#: ../variety/PreferencesVarietyDialog.py:595
-#: ../data/ui/PreferencesVarietyDialog.ui:342
+#: ../variety/PreferencesVarietyDialog.py:406
+#: ../variety/PreferencesVarietyDialog.py:620
+#: ../data/ui/PreferencesVarietyDialog.ui:398
 msgid "Images"
 msgstr "图片"
 
-#: ../variety/PreferencesVarietyDialog.py:396
+#: ../variety/PreferencesVarietyDialog.py:406
 msgid "Add individual wallpaper images"
-msgstr ""
+msgstr "添加单张壁纸图片"
 
-#: ../variety/PreferencesVarietyDialog.py:398
+#: ../variety/PreferencesVarietyDialog.py:409
 msgid "Folders"
 msgstr "文件夹"
 
-#: ../variety/PreferencesVarietyDialog.py:399
+#: ../variety/PreferencesVarietyDialog.py:410
 msgid "Searched recursively for up to 10000 images, shown in random order"
-msgstr ""
+msgstr "递归搜索最多 10000 张图片，按随机顺序显示"
 
-#: ../variety/PreferencesVarietyDialog.py:405
+#: ../variety/PreferencesVarietyDialog.py:417
 msgid "Sequential Albums (order by filename)"
-msgstr ""
+msgstr "顺序相册（按文件名排序）"
 
-#: ../variety/PreferencesVarietyDialog.py:406
+#: ../variety/PreferencesVarietyDialog.py:418
 msgid "Searched recursively for images, shown in sequence (by filename)"
-msgstr ""
+msgstr "递归搜索图片，按文件名顺序依次显示"
 
-#: ../variety/PreferencesVarietyDialog.py:412
+#: ../variety/PreferencesVarietyDialog.py:425
 msgid "Sequential Albums (order by date)"
-msgstr ""
+msgstr "顺序相册（按日期排序）"
 
-#: ../variety/PreferencesVarietyDialog.py:413
+#: ../variety/PreferencesVarietyDialog.py:426
 msgid "Searched recursively for images, shown in sequence (by file date)"
-msgstr ""
+msgstr "递归搜索图片，按文件日期顺序依次显示"
 
-#: ../variety/PreferencesVarietyDialog.py:419 ../data/ui/AddFlickrDialog.ui:83
-msgid "Flickr"
-msgstr ""
-
-#: ../variety/PreferencesVarietyDialog.py:419
-msgid "Fetch images from Flickr"
-msgstr ""
-
-#: ../variety/PreferencesVarietyDialog.py:461
+#: ../variety/PreferencesVarietyDialog.py:486
 msgid "Remove the source, keep the files"
-msgstr "从源里移除，但保留文件"
+msgstr "移除此图片源，保留文件"
 
-#: ../variety/PreferencesVarietyDialog.py:463
+#: ../variety/PreferencesVarietyDialog.py:488
 msgid "Remove the sources, keep the files"
-msgstr "从源里移除，但保留文件"
+msgstr "移除这些图片源，保留文件"
 
-#: ../variety/PreferencesVarietyDialog.py:474
+#: ../variety/PreferencesVarietyDialog.py:499
 msgid "Remove the source and delete the downloaded files"
-msgstr "移除源，并且删除已下载文件"
+msgstr "移除此图片源，并删除已下载的文件"
 
-#: ../variety/PreferencesVarietyDialog.py:476
+#: ../variety/PreferencesVarietyDialog.py:501
 msgid "Remove the sources and delete the downloaded files"
-msgstr "移除源，并且删除已下载文件"
+msgstr "移除这些图片源，并删除已下载的文件"
 
-#: ../variety/PreferencesVarietyDialog.py:511
+#: ../variety/PreferencesVarietyDialog.py:536
 #, python-format
-msgid ""
-"Using this source requires wallpaper changing enabled at intervals of %d "
-"minutes or less. Settings were adjusted automatically."
-msgstr ""
+msgid "Using this source requires wallpaper changing enabled at intervals of %d minutes or less. Settings were adjusted automatically."
+msgstr "使用此图片源需要开启壁纸定时更换，且间隔不超过 %d 分钟。系统已自动调整设置。"
 
-#: ../variety/PreferencesVarietyDialog.py:585
+#: ../variety/PreferencesVarietyDialog.py:610
 msgid "Add Images"
 msgstr "添加图片"
 
-#: ../variety/PreferencesVarietyDialog.py:588
-#: ../variety/PreferencesVarietyDialog.py:629
+#: ../variety/PreferencesVarietyDialog.py:613
+#: ../variety/PreferencesVarietyDialog.py:654
 msgid "Add"
 msgstr "添加"
 
-#: ../variety/PreferencesVarietyDialog.py:613
-msgid ""
-"Add Folders - Only add the root folders, subfolders are searched recursively"
-msgstr "增加文件夹-只需要添加顶层文件夹，子文件夹会自动添加"
+#: ../variety/PreferencesVarietyDialog.py:638
+msgid "Add Folders - Only add the root folders, subfolders are searched recursively"
+msgstr "添加文件夹 - 只需添加顶层文件夹，子文件夹会自动递归搜索"
 
-#: ../variety/PreferencesVarietyDialog.py:617
-msgid ""
-"Add Sequential Albums (ordered by filename). Subfolders are searched "
-"recursively."
-msgstr ""
+#: ../variety/PreferencesVarietyDialog.py:642
+msgid "Add Sequential Albums (ordered by filename). Subfolders are searched recursively."
+msgstr "添加顺序相册（按文件名排序），子文件夹会自动递归搜索。"
 
-#: ../variety/PreferencesVarietyDialog.py:621
-msgid ""
-"Add Sequential Albums (ordered by date). Subfolders are searched "
-"recursively."
-msgstr ""
+#: ../variety/PreferencesVarietyDialog.py:646
+msgid "Add Sequential Albums (ordered by date). Subfolders are searched recursively."
+msgstr "添加顺序相册（按日期排序），子文件夹会自动递归搜索。"
 
-#: ../variety/PreferencesVarietyDialog.py:775
-#: ../data/ui/PreferencesVarietyDialog.ui:3304
+#: ../variety/PreferencesVarietyDialog.py:806
+#: ../data/ui/PreferencesVarietyDialog.ui:3578
 msgid "Edit..."
 msgstr "编辑..."
 
-#: ../variety/PreferencesVarietyDialog.py:777
+#: ../variety/PreferencesVarietyDialog.py:808
 msgid "Open Folder"
 msgstr "打开文件夹"
 
-#: ../variety/PreferencesVarietyDialog.py:783
+#: ../variety/PreferencesVarietyDialog.py:814
 msgid "View Image"
-msgstr "浏览图像"
+msgstr "查看图片"
 
-#: ../variety/PreferencesVarietyDialog.py:1166
-#: ../variety/PreferencesVarietyDialog.py:1173
+#: ../variety/PreferencesVarietyDialog.py:1210
+#: ../variety/PreferencesVarietyDialog.py:1217
 msgid "No write permissions"
-msgstr "没有写权限"
+msgstr "没有写入权限"
 
-#: ../variety/PreferencesVarietyDialog.py:1248
+#: ../variety/PreferencesVarietyDialog.py:1292
 msgid "Could not adjust permissions"
-msgstr "不能修改权限"
+msgstr "无法调整权限"
 
-#: ../variety/PreferencesVarietyDialog.py:1249
+#: ../variety/PreferencesVarietyDialog.py:1293
 #, python-format
 msgid ""
 "You may try manually running this command:\n"
 "sudo chmod %s \"%s\""
 msgstr ""
-"你需要手动运行命令：\n"
+"你可以尝试手动运行以下命令：\n"
 "sudo chmod %s \"%s\""
 
-#: ../variety/QuotesEngine.py:243
-msgid "No quote plugins"
-msgstr "没有箴言插件"
-
-#: ../variety/QuotesEngine.py:243
-msgid "There are no quote plugins installed"
-msgstr "箴言插件没安装"
+#: ../variety/QuotesEngine.py:248
+msgid "No suitable quote plugins"
+msgstr "没有合适的名言插件"
 
 #: ../variety/QuotesEngine.py:250
-msgid "No suitable quote plugins"
-msgstr "没合适的箴言插件"
-
-#: ../variety/QuotesEngine.py:251
-msgid ""
-"You have no quote plugins which support searching by keywords and authors"
-msgstr "没支持搜索关键字和作者的箴言插件"
-
-#: ../variety/QuotesEngine.py:266
-msgid "Could not fetch quotes"
-msgstr "不能获取箴言"
+msgid "There are no quote plugins installed, enabled and applicable for the current settings"
+msgstr "当前没有已安装、已启用且适用于当前设置的名言插件"
 
 #: ../variety/QuotesEngine.py:267
-msgid "Quotes services may be down, we will continue trying"
-msgstr ""
+msgid "Could not fetch quotes"
+msgstr "无法获取名言"
 
-#: ../variety/QuotesEngine.py:271
-msgid "Could not find quotes"
-msgstr ""
+#: ../variety/QuotesEngine.py:268
+msgid "Quotes services may be down, we will continue trying"
+msgstr "名言服务可能暂时不可用，Variety 将继续尝试"
 
 #: ../variety/QuotesEngine.py:272
+msgid "Could not find quotes"
+msgstr "未找到符合条件的名言"
+
+#: ../variety/QuotesEngine.py:273
 msgid "Maybe you are searching for something very obscure?"
-msgstr ""
+msgstr "你搜索的内容可能过于冷门？"
 
 #: ../variety/Texts.py:21
 msgid "Keep original"
-msgstr "保持原始"
+msgstr "保持原样"
 
 #: ../variety/Texts.py:22
 msgid "Grayscale"
@@ -391,11 +403,11 @@ msgstr "灰度"
 
 #: ../variety/Texts.py:23
 msgid "Heavy blur"
-msgstr ""
+msgstr "重度模糊"
 
 #: ../variety/Texts.py:24
 msgid "Soft blur"
-msgstr ""
+msgstr "柔和模糊"
 
 #: ../variety/Texts.py:25
 msgid "Oil painting"
@@ -403,128 +415,88 @@ msgstr "油画"
 
 #: ../variety/Texts.py:26
 msgid "Pointilism"
-msgstr ""
+msgstr "点彩画"
 
 #: ../variety/Texts.py:27
 msgid "Pixellate"
-msgstr ""
+msgstr "像素化"
 
 #: ../variety/Texts.py:31
 msgid "The Favorites folder"
-msgstr ""
+msgstr "收藏夹文件夹"
 
 #: ../variety/Texts.py:32
 msgid "The Fetched folder"
-msgstr ""
+msgstr "已获取文件夹"
 
 #: ../variety/Texts.py:35
-msgid ""
-"Recommended by Variety. Adapts to your taste as you mark images as favorite "
-"or trash."
-msgstr ""
+msgid "Recommended by Variety. Adapts to your taste as you mark images as favorite or trash."
+msgstr "Variety 精选推荐。会根据你的收藏和删除记录逐步适应你的喜好。"
 
 #: ../variety/Texts.py:39
-msgid ""
-"Latest favorites by the other users of Variety. [May contain NSFW images]"
-msgstr ""
+msgid "Latest favorites by the other users of Variety. [May contain NSFW images]"
+msgstr "其他 Variety 用户的最新收藏。[可能包含 NSFW 敏感图片]"
 
 #: ../variety/Texts.py:41
 msgid "Random wallpapers from Desktoppr.co"
-msgstr ""
+msgstr "来自 Desktoppr.co 的随机壁纸"
 
 #: ../variety/Texts.py:42
 msgid "NASA's Astronomy Picture of the Day"
-msgstr ""
+msgstr "NASA 每日天文一图"
 
 #: ../variety/Texts.py:43
 msgid "Bing Photo of the Day"
-msgstr ""
+msgstr "必应每日一图"
 
 #: ../variety/Texts.py:46
 msgid "High-resolution photos from Unsplash.com"
-msgstr ""
+msgstr "来自 Unsplash.com 的高清摄影作品"
 
 #: ../variety/Texts.py:54
-msgid ""
-"You can change the wallpaper back and forth by scrolling the mouse wheel on "
-"top of the indicator icon."
-msgstr ""
+msgid "You can change the wallpaper back and forth by scrolling the mouse wheel on top of the indicator icon."
+msgstr "将鼠标移到托盘图标上滚动滚轮，即可前后切换壁纸。"
 
 #: ../variety/Texts.py:57
+msgid "You can configure how the wallpaper scales, zooms or tiles directly from the Appearance/Background settings in your OS. Variety sets which image to show, but does not tell the OS how to draw it."
+msgstr "你可以直接在操作系统的“外观/背景”设置中配置壁纸的缩放、适应或平铺方式。Variety 只负责指定显示哪张图片，而不会干预系统的绘制方式。"
+
+#: ../variety/Texts.py:61
 #, python-brace-format
-msgid ""
-"If you want to run custom commands every time the wallpaper changes or if "
-"you use an alternative desktop environment, please edit the scripts in "
-"{PROFILE_PATH}scripts. There are examples there for various desktop "
-"environments."
-msgstr ""
+msgid "If you want to run custom commands every time the wallpaper changes or if you use an alternative desktop environment, please edit the scripts in {PROFILE_PATH}scripts. There are examples there for various desktop environments."
+msgstr "如果你想在每次更换壁纸时运行自定义命令，或使用其他桌面环境，请编辑 {PROFILE_PATH}scripts 目录下的脚本，其中包含适用于多种桌面环境的示例。"
 
-#: ../variety/Texts.py:60
-msgid ""
-"Variety can be controlled from the command line and you can use this to "
-"define keyboard shortcuts for the operations you use most often. Run "
-"\"variety --help\" to see all available commands."
-msgstr ""
+#: ../variety/Texts.py:64
+msgid "Variety can be controlled from the command line and you can use this to define keyboard shortcuts for the operations you use most often. Run \"variety --help\" to see all available commands."
+msgstr "Variety 支持命令行控制，你可以借此为常用操作设置键盘快捷键。运行 \"variety --help\" 可查看所有可用命令。"
 
-#: ../variety/Texts.py:63
-msgid ""
-"You can drop image links or files on the launcher icon to download them and "
-"use them as wallpapers. For quicker downloading from a specific site, you "
-"can also use clipboard monitoring (see \"Manual downloading\" tab)."
-msgstr ""
+#: ../variety/Texts.py:67
+msgid "You can drop image links or files on the launcher icon to download them and use them as wallpapers. For quicker downloading from a specific site, you can also use clipboard monitoring (see \"Downloading\" tab)."
+msgstr "你可以将图片链接或文件直接拖放到启动器图标上，Variety 会将其下载并设为壁纸。若想更快捷地从特定网站下载，还可以启用剪贴板监视功能（见“下载”选项卡）。"
 
-#: ../variety/Texts.py:66
-msgid ""
-"Applying a heavy blurring filter is a great way to get abstract-looking and "
-"unobtrusive, yet colorful wallpapers, similar in spirit to the default one "
-"in Ubuntu."
-msgstr ""
+#: ../variety/Texts.py:70
+msgid "Applying a heavy blurring filter is a great way to get abstract-looking and unobtrusive, yet colorful wallpapers, similar in spirit to the default one in Ubuntu."
+msgstr "应用“重度模糊”特效可以得到风格抽象、色彩丰富且不干扰视线的壁纸，效果类似于 Ubuntu 的默认壁纸。"
 
-#: ../variety/Texts.py:69
+#: ../variety/Texts.py:73
 #, python-brace-format
-msgid ""
-"Adding your own custom filters is quite easy: open "
-"{PROFILE_PATH}variety.conf in an editor and use the existing filters as an "
-"example. Every filter is just a line of options to be passed to "
-"ImageMagick's magick command."
-msgstr ""
+msgid "Adding your own custom filters is quite easy: open {PROFILE_PATH}variety.conf in an editor and use the existing filters as an example. Every filter is just a line of options to be passed to ImageMagick's magick command."
+msgstr "添加自定义滤镜非常简单：用编辑器打开 {PROFILE_PATH}variety.conf，参考现有滤镜条目进行编写即可。每条滤镜实质上就是传递给 ImageMagick 的 magick 命令的一行参数。"
 
-#: ../variety/Texts.py:72
-msgid ""
-"When you select an image source, its images are displayed in a window at the"
-" bottom of the screen. Click an image there to set is as wallpaper. Right-"
-"click to close the window, to modify its appearance or to perform file "
-"operations. You can select multiple image sources to create a \"merged\" "
-"thumbnail view of all of them. Please mind that thumbnail view is limited to"
-" several hundred randomly selected images."
-msgstr ""
+#: ../variety/Texts.py:76
+msgid "When you select an image source, its images are displayed in a window at the bottom of the screen. Click an image there to set is as wallpaper. Right-click to close the window, to modify its appearance or to perform file operations. You can select multiple image sources to create a \"merged\" thumbnail view of all of them. Please mind that thumbnail view is limited to several hundred randomly selected images."
+msgstr "选中图片源后，其包含的图片会显示在屏幕底部的缩略图窗口中。单击图片即可设为壁纸，右键单击可关闭窗口、调整外观或执行文件操作。你也可以同时选中多个图片源，合并浏览所有来源的缩略图。请注意，缩略图视图最多只随机显示数百张图片。"
 
-#: ../variety/Texts.py:75
+#: ../variety/Texts.py:79
+msgid "Variety's indicator icon is themeable - if you choose the \"Light\" option for the icon, Variety will first check if the current GTK theme has an icon named \"variety-indicator\" and will use it instead of the bundled light icon."
+msgstr "Variety 的托盘图标支持跟随主题：当你选择“浅色”图标时，Variety 会优先检查当前 GTK 主题是否包含名为 \"variety-indicator\" 的图标；若存在，则会用它替代内置的浅色图标。"
+
+#: ../variety/Texts.py:82
 #, python-brace-format
-msgid ""
-"To enable desktop notifications when the wallpaper changes, uncomment the "
-"two lines at the bottom of {PROFILE_PATH}scripts/set_wallpaper."
-msgstr ""
+msgid "When you choose to save quotes to Favorites, these are by default saved to {PROFILE_PATH}favorite_quotes.txt. This file is compatible with Variety's local files quote source. If you want to use it - copy it to ~/.config/variety/pluginconfig/quotes/ and enable the Local Files quote source. This file is also compatible with the Unix fortune utility."
+msgstr "当你选择将名言保存到收藏夹时，默认会写入 {PROFILE_PATH}favorite_quotes.txt。该文件兼容 Variety 的“本地文件”名言源：将其复制到 ~/.config/variety/pluginconfig/quotes/ 并启用“本地文件”名言源即可使用，同时也兼容 Unix 的 fortune 工具。"
 
-#: ../variety/Texts.py:78
-msgid ""
-"Variety's indicator icon is themeable - if you you choose the \"Light\" "
-"option for the icon, Variety will first check if the current GTK theme has "
-"an icon named \"variety-indicator\" and will use it instead of the bundled "
-"light icon."
-msgstr ""
-
-#: ../variety/Texts.py:81
-#, python-brace-format
-msgid ""
-"When you choose to save quotes to Favorites, these are by default saved to "
-"{PROFILE_PATH}favorite_quotes.txt. This file is compatible with Variety's "
-"local files quote source. If you want to use it - copy it to "
-"~/.config/variety/pluginconfig/quotes/ and enable the Local Files quote "
-"source. This file is also compatible with the Unix fortune utility."
-msgstr ""
-
-#: ../variety/ThumbsManager.py:41 ../data/ui/PreferencesVarietyDialog.ui:1242
+#: ../variety/ThumbsManager.py:41 ../data/ui/PreferencesVarietyDialog.ui:1525
 msgid "Bottom"
 msgstr "底部"
 
@@ -536,7 +508,7 @@ msgstr "顶部"
 msgid "Left"
 msgstr "左侧"
 
-#: ../variety/ThumbsManager.py:44 ../data/ui/PreferencesVarietyDialog.ui:1173
+#: ../variety/ThumbsManager.py:44 ../data/ui/PreferencesVarietyDialog.ui:1389
 msgid "Right"
 msgstr "右侧"
 
@@ -544,29 +516,29 @@ msgstr "右侧"
 msgid "Position"
 msgstr "位置"
 
-#: ../variety/ThumbsManager.py:121 ../data/ui/PreferencesVarietyDialog.ui:2771
+#: ../variety/ThumbsManager.py:121 ../data/ui/PreferencesVarietyDialog.ui:2968
 msgid "Size"
-msgstr "大小"
+msgstr "尺寸"
 
 #: ../variety/ThumbsManager.py:125
 msgid "Maximum Shown Images"
-msgstr ""
+msgstr "最多显示图片数"
 
 #: ../variety/ThumbsManager.py:139
 msgid "Show Containing Folder"
-msgstr "显示包含的文件夹"
+msgstr "打开所在文件夹"
 
-#: ../variety/ThumbsManager.py:152 ../variety/VarietyWindow.py:760
+#: ../variety/ThumbsManager.py:152 ../variety/VarietyWindow.py:741
 msgid "Fetched: Show Origin"
-msgstr "抓到数据"
+msgstr "已获取：显示来源"
 
-#: ../variety/ThumbsManager.py:154 ../variety/VarietyWindow.py:764
-#: ../variety/VarietyWindow.py:886
+#: ../variety/ThumbsManager.py:154 ../variety/VarietyWindow.py:745
+#: ../variety/VarietyWindow.py:867
 #, python-format
 msgid "View at %s"
-msgstr "在%s浏览"
+msgstr "在 %s 查看"
 
-#: ../variety/ThumbsManager.py:186 ../variety/VarietyWindow.py:730
+#: ../variety/ThumbsManager.py:186 ../variety/VarietyWindow.py:711
 msgid "Move to _Favorites"
 msgstr "移动到收藏夹(_F)"
 
@@ -576,11 +548,11 @@ msgstr "关闭"
 
 #: ../variety/ThumbsManager.py:240
 msgid "Could not set EXIF rating"
-msgstr ""
+msgstr "无法设置 EXIF 评分"
 
 #: ../variety/ThumbsManager.py:260
 msgid "Unrated"
-msgstr "未评级的"
+msgstr "未评分"
 
 #: ../variety/ThumbsManager.py:267
 msgid "Rejected"
@@ -588,7 +560,7 @@ msgstr "已拒绝"
 
 #: ../variety/ThumbsManager.py:380
 msgid "Variety History"
-msgstr "Variety 历史"
+msgstr "Variety 历史记录"
 
 #: ../variety/ThumbsManager.py:382
 msgid "Variety Recent Downloads"
@@ -607,320 +579,302 @@ msgid ""
 "\n"
 "To set a specific wallpaper: %prog --set /some/local/image.jpg\n"
 msgstr ""
+"%prog [选项] [文件或 URL]\n"
+"\n"
+"传入本地文件会将其添加到 Variety 队列中。\n"
+"传入远程 URL 会让 Variety 将其获取到“已获取”文件夹并加入队列。\n"
+"\n"
+"设置指定壁纸：%prog --set /some/local/image.jpg\n"
 
 #: ../variety/VarietyOptionParser.py:69
-msgid ""
-"Profile name or full path to the configuration folder Variety should use. If"
-" not specified, this is ~/.config/variety/. If just a name is used instead "
-"of a full path, the profile folder will be ~/.config/variety-"
-"profiles/<name>. Use only when initially starting Variety - changing the "
-"profile path requires restart. Several instances of Variety can be started "
-"when using different profiles, each with its own separate configuration. "
-"This can be used for example to control several different screens or "
-"workspaces under desktop environments like XFCE which allow this. To pass "
-"commands to a running instance, pass the same --profile argument as the one "
-"it was started with in subsequent commands."
-msgstr ""
+msgid "Profile name or full path to the configuration folder Variety should use. If not specified, this is ~/.config/variety/. If just a name is used instead of a full path, the profile folder will be ~/.config/variety-profiles/<name>. Use only when initially starting Variety - changing the profile path requires restart. Several instances of Variety can be started when using different profiles, each with its own separate configuration. This can be used for example to control several different screens or workspaces under desktop environments like XFCE which allow this. To pass commands to a running instance, pass the same --profile argument as the one it was started with in subsequent commands."
+msgstr "指定 Variety 使用的配置方案名称或配置文件夹完整路径。默认路径为 ~/.config/variety/。如果仅提供名称而非完整路径，配置文件夹将为 ~/.config/variety-profiles/<名称>。该参数仅在首次启动 Variety 时生效，更改配置方案路径需要重启程序。使用不同的配置方案可同时运行多个独立的 Variety 实例（例如在支持多屏/多工作区独立壁纸的 XFCE 等桌面环境中分别控制）。向运行中的实例发送命令时，需在后续命令中传入启动时相同的 --profile 参数。"
 
 #: ../variety/VarietyOptionParser.py:90
-msgid ""
-"Show logging messages (-vv to -vvvvv will profile various parts of Variety "
-"with increasing detail"
-msgstr ""
+msgid "Show logging messages (-vv to -vvvvv will profile various parts of Variety with increasing detail"
+msgstr "显示日志信息（-vv 至 -vvvvv 会按递增详细程度输出 Variety 各模块的性能分析信息）"
 
 #: ../variety/VarietyOptionParser.py:95
 msgid "Make the running instance quit"
-msgstr "让运行中的实例退出"
+msgstr "退出正在运行的 Variety 实例"
 
 #: ../variety/VarietyOptionParser.py:106
-msgid ""
-"Print the current wallpaper location. Used only when the application is "
-"already running."
-msgstr "打印当前桌面图片地址。 只有当Variety运行时可用"
+msgid "Print the current wallpaper location. Used only when the application is already running."
+msgstr "输出当前壁纸的文件路径。仅在程序已运行时可用。"
 
 #: ../variety/VarietyOptionParser.py:115
+msgid "Print the current wallpaper metadata. Used only when the application is already running."
+msgstr "输出当前壁纸的元数据信息。仅在程序已运行时可用。"
+
+#: ../variety/VarietyOptionParser.py:124
 msgid "Set the given file as wallpaper, absolute path required"
-msgstr ""
+msgstr "将指定文件设为壁纸（必须提供绝对路径）"
 
-#: ../variety/VarietyOptionParser.py:119
+#: ../variety/VarietyOptionParser.py:128
 msgid "Show Next wallpaper"
-msgstr "显示下一壁纸"
+msgstr "显示下一张壁纸"
 
-#: ../variety/VarietyOptionParser.py:123
+#: ../variety/VarietyOptionParser.py:132
 msgid "Show Previous wallpaper"
-msgstr "显示前一壁纸"
-
-#: ../variety/VarietyOptionParser.py:130
-msgid "Show Next wallpaper, skipping the forward history"
-msgstr "显示下一张壁纸， 跳过前一壁纸历史"
+msgstr "显示上一张壁纸"
 
 #: ../variety/VarietyOptionParser.py:139
-msgid ""
-"Move current wallpaper to Trash. Used only when the application is already "
-"running."
-msgstr "删除当前壁纸。程序运行时可用"
+msgid "Show Next wallpaper, skipping the forward history"
+msgstr "显示下一张壁纸（跳过前进历史）"
 
-#: ../variety/VarietyOptionParser.py:149
-msgid ""
-"Copy current wallpaper to Favorites. Used only when the application is "
-"already running."
-msgstr "拷贝当前壁纸到Favorites."
+#: ../variety/VarietyOptionParser.py:148
+msgid "Move current wallpaper to Trash. Used only when the application is already running."
+msgstr "将当前壁纸移至回收站。仅在程序已运行时可用。"
 
 #: ../variety/VarietyOptionParser.py:158
-msgid ""
-"Move current wallpaper to Favorites. Used only when the application is "
-"already running."
-msgstr "剪切当前壁纸到Favorites."
-
-#: ../variety/VarietyOptionParser.py:163
-msgid "Pause on current image"
-msgstr ""
+msgid "Copy current wallpaper to Favorites. Used only when the application is already running."
+msgstr "将当前壁纸复制到收藏夹。仅在程序已运行时可用。"
 
 #: ../variety/VarietyOptionParser.py:167
+msgid "Move current wallpaper to Favorites. Used only when the application is already running."
+msgstr "将当前壁纸移动到收藏夹。仅在程序已运行时可用。"
+
+#: ../variety/VarietyOptionParser.py:172
+msgid "Pause on current image"
+msgstr "暂停在当前图片"
+
+#: ../variety/VarietyOptionParser.py:176
 msgid "Resume regular image changes"
-msgstr ""
+msgstr "恢复定时更换图片"
 
-#: ../variety/VarietyOptionParser.py:174
+#: ../variety/VarietyOptionParser.py:183
 msgid "Toggle Pause/Resume state"
-msgstr "切换 暂停/继续 状态"
+msgstr "切换壁纸暂停/继续状态"
 
-#: ../variety/VarietyOptionParser.py:181
+#: ../variety/VarietyOptionParser.py:190
 msgid "Toggle \"Show Without Effects\" for current image"
-msgstr ""
+msgstr "为当前图片切换“不应用特效显示”"
 
-#: ../variety/VarietyOptionParser.py:185
+#: ../variety/VarietyOptionParser.py:194
 msgid "Show Next quote"
-msgstr "显示下一箴言"
+msgstr "显示下一条名言"
 
-#: ../variety/VarietyOptionParser.py:192
+#: ../variety/VarietyOptionParser.py:201
 msgid "Show Previous quote"
-msgstr "显示前一箴言"
+msgstr "显示上一条名言"
 
-#: ../variety/VarietyOptionParser.py:199
+#: ../variety/VarietyOptionParser.py:208
 msgid "Show Next quote, skipping the forward history"
-msgstr "显示下一箴言，跳过向前显示历史"
+msgstr "显示下一条名言（跳过前进历史）"
 
-#: ../variety/VarietyOptionParser.py:206
+#: ../variety/VarietyOptionParser.py:215
 msgid "Toggle Quotes Pause/Resume state"
-msgstr "切换箴言 暂停/继续 状态"
+msgstr "切换名言暂停/继续状态"
 
-#: ../variety/VarietyOptionParser.py:213
+#: ../variety/VarietyOptionParser.py:222
 msgid "Save the current quote to Favorites"
-msgstr ""
+msgstr "将当前名言保存到收藏夹"
 
-#: ../variety/VarietyOptionParser.py:217
+#: ../variety/VarietyOptionParser.py:226
 msgid "Toggle History display"
-msgstr "切换历史显示"
+msgstr "切换显示/隐藏历史记录"
 
-#: ../variety/VarietyOptionParser.py:224
+#: ../variety/VarietyOptionParser.py:233
 msgid "Toggle Recent Downloads display"
-msgstr "切换最近下载现实"
-
-#: ../variety/VarietyOptionParser.py:232
-msgid "Show Preferences dialog"
-msgstr "现实首选项对话框"
+msgstr "切换显示/隐藏最近下载"
 
 #: ../variety/VarietyOptionParser.py:241
-msgid ""
-"Show manual wallpaper selector - the thumbnail bar filled with images from "
-"the active image sources"
-msgstr ""
+msgid "Show Preferences dialog"
+msgstr "打开首选项对话框"
 
-#: ../variety/VarietyOptionParser.py:251
-msgid ""
-"Sets and applies an option. The option names are the same that are used in "
-"Variety's config file ~/.config/variety/variety.conf. Multiple options can "
-"be set in a single command. Example: 'variety --set-option icon Dark --set-"
-"option clock_enabled True'. USE WITH CAUTION: You are changing the settings "
-"file directly in an unguarded way."
-msgstr ""
+#: ../variety/VarietyOptionParser.py:250
+msgid "Show manual wallpaper selector - the thumbnail bar filled with images from the active image sources"
+msgstr "显示手动壁纸选择器——在缩略图栏中列出当前已启用图片源中的图片"
 
-#: ../variety/VarietyOptionParser.py:264
+#: ../variety/VarietyOptionParser.py:260
+msgid "Sets and applies an option. The option names are the same that are used in Variety's config file ~/.config/variety/variety.conf. Multiple options can be set in a single command. Example: 'variety --set-option icon Dark --set-option clock_enabled True'. USE WITH CAUTION: You are changing the settings file directly in an unguarded way."
+msgstr "设置并应用指定配置项。配置项名称与配置文件 ~/.config/variety/variety.conf 中的键名一致，可在单条命令中设置多项。示例：'variety --set-option icon Dark --set-option clock_enabled True'。请谨慎使用：此操作会直接修改配置文件而不进行安全检查。"
+
+#: ../variety/VarietyOptionParser.py:273
 msgid "options --next/--fast-forward and --previous are mutually exclusive"
-msgstr "选项 --next/--fast-forward 和 --previous 是互斥的"
+msgstr "选项 --next/--fast-forward 与 --previous 互斥"
 
-#: ../variety/VarietyOptionParser.py:267
+#: ../variety/VarietyOptionParser.py:276
 msgid "options --trash and --favorite are mutually exclusive"
-msgstr "选项 --trash 和 --favorite 是互斥的"
+msgstr "选项 --trash 与 --favorite 互斥"
 
-#: ../variety/VarietyOptionParser.py:270
+#: ../variety/VarietyOptionParser.py:279
 msgid "options --pause and --resume are mutually exclusive"
-msgstr "选项 --parse 和 --resume 是互斥的"
+msgstr "选项 --pause 与 --resume 互斥"
 
-#: ../variety/VarietyOptionParser.py:275
-msgid ""
-"options --quotes-next/--quotes-fast-forward and --quotes-previous are "
-"mutually exclusive"
-msgstr "选项 --qutoes-next/--quotes-fast-forward 和 --quotes-previous 是互斥的"
+#: ../variety/VarietyOptionParser.py:284
+msgid "options --quotes-next/--quotes-fast-forward and --quotes-previous are mutually exclusive"
+msgstr "选项 --quotes-next/--quotes-fast-forward 与 --quotes-previous 互斥"
 
-#: ../variety/VarietyWindow.py:725 ../variety/VarietyWindow.py:902
-#: ../variety/VarietyWindow.py:2883
+#: ../variety/VarietyWindow.py:706 ../variety/VarietyWindow.py:883
+#: ../variety/VarietyWindow.py:2983
 msgid "Already in Favorites"
-msgstr "收藏夹中已存在"
+msgstr "已在收藏夹中"
 
-#: ../variety/VarietyWindow.py:762
+#: ../variety/VarietyWindow.py:743
 #, python-format
 msgid "Source: %s"
-msgstr ""
+msgstr "来源：%s"
 
-#: ../variety/VarietyWindow.py:828
+#: ../variety/VarietyWindow.py:809
 msgid "Unknown"
-msgstr ""
+msgstr "未知"
 
-#: ../variety/VarietyWindow.py:850
+#: ../variety/VarietyWindow.py:831
 #, python-format
 msgid "Author: %s"
-msgstr ""
+msgstr "作者：%s"
 
-#: ../variety/VarietyWindow.py:875 ../variety/VarietyWindow.py:897
+#: ../variety/VarietyWindow.py:856 ../variety/VarietyWindow.py:878
 msgid "Resume regular changes"
-msgstr ""
+msgstr "恢复自动切换"
 
-#: ../variety/VarietyWindow.py:1048
+#: ../variety/VarietyWindow.py:1032
 msgid "Filtering too strict?"
-msgstr "匹配规则过于严格？"
+msgstr "筛选条件过于严格？"
 
-#: ../variety/VarietyWindow.py:1049
-msgid ""
-"Variety is finding too few images that match your image filtering criteria"
-msgstr "Varity用您目前的图片规则匹配到的图片太少"
+#: ../variety/VarietyWindow.py:1034
+msgid "Variety is finding too few images that match your image filtering criteria. Please check if the settings in \"Filtering\" are correct."
+msgstr "Variety 找到符合当前筛选条件的图片太少，请检查“筛选”选项卡中的设置是否合适。"
 
-#: ../variety/VarietyWindow.py:1638
+#: ../variety/VarietyWindow.py:1726
 msgid "Please add more image sources or wait for some downloads"
-msgstr "请增加更多的图片源或者等待下载结束"
+msgstr "请添加更多图片源或等待图片下载完成"
 
-#: ../variety/VarietyWindow.py:1640
+#: ../variety/VarietyWindow.py:1728
 msgid "Please add more image sources"
-msgstr "请增加更多的图片源"
+msgstr "请添加更多图片源"
 
-#: ../variety/VarietyWindow.py:1641
+#: ../variety/VarietyWindow.py:1729
 msgid "No more wallpapers"
-msgstr "没有更多的桌面图片"
+msgstr "没有更多壁纸"
 
-#: ../variety/VarietyWindow.py:1910
+#: ../variety/VarietyWindow.py:2001
 msgid "Current wallpaper is not in the image sources"
-msgstr "当前的桌面图片不在图片源中"
+msgstr "当前壁纸不在已配置的图片源中"
 
-#: ../variety/VarietyWindow.py:1943
+#: ../variety/VarietyWindow.py:2034
 #, python-format
-msgid ""
-"Could not move to %s. You probably don't have permissions to move this file."
-msgstr "不能移动到 %s。你可能没有相应的权限移动该文件。"
+msgid "Could not move to %s. You probably don't have permissions to move this file."
+msgstr "无法移动到 %s。你可能没有移动该文件的权限。"
 
-#: ../variety/VarietyWindow.py:1950
+#: ../variety/VarietyWindow.py:2041
 #, python-format
-msgid ""
-"Could not copy to %s. You probably don't have permissions to copy this file."
-msgstr "不能复制到 %s。你可能没有相应的权限复制该文件。"
+msgid "Could not copy to %s. You probably don't have permissions to copy this file."
+msgstr "无法复制到 %s。你可能没有复制该文件的权限。"
 
-#: ../variety/VarietyWindow.py:1975 ../variety/VarietyWindow.py:1998
+#: ../variety/VarietyWindow.py:2066 ../variety/VarietyWindow.py:2089
 msgid "Cannot delete"
 msgstr "无法删除"
 
-#: ../variety/VarietyWindow.py:1976
+#: ../variety/VarietyWindow.py:2067
 #, python-format
 msgid "You don't have permissions to delete %s to Trash."
-msgstr "你没有权限删除 %s 到回收站。"
+msgstr "你没有权限将 %s 移至回收站。"
 
-#: ../variety/VarietyWindow.py:1999
+#: ../variety/VarietyWindow.py:2090
 msgid "Deleting to trash failed, check variety.log for more information."
-msgstr ""
+msgstr "移至回收站失败，请查看 variety.log 以获取更多信息。"
 
-#: ../variety/VarietyWindow.py:2325
-msgid ""
-"I will open an editor with the config file and apply the changes after you "
-"save and close the editor."
-msgstr "将要打开文本编辑器编辑配置文件。在您保存关闭文本编辑器后应用更改"
+#: ../variety/VarietyWindow.py:2376
+msgid "Upgraded scripts"
+msgstr "脚本已更新"
 
-#: ../variety/VarietyWindow.py:2490
+#: ../variety/VarietyWindow.py:2378
+msgid "If you had customized scripts for Variety, please see Preferences -> Changelog"
+msgstr "如果你曾自定义过 Variety 脚本，请查看“首选项 -> 更新日志”"
+
+#: ../variety/VarietyWindow.py:2429
+msgid "I will open an editor with the config file and apply the changes after you save and close the editor."
+msgstr "即将使用文本编辑器打开配置文件，在你保存并关闭编辑器后会自动应用更改。"
+
+#: ../variety/VarietyWindow.py:2588
 msgid "Added to queue"
-msgstr "加入队列"
+msgstr "已加入队列"
 
-#: ../variety/VarietyWindow.py:2491 ../variety/VarietyWindow.py:2504
+#: ../variety/VarietyWindow.py:2589 ../variety/VarietyWindow.py:2602
 msgid "Press Next to see it"
-msgstr "点击下一步查看"
+msgstr "点击“下一个”即可查看"
 
-#: ../variety/VarietyWindow.py:2503
+#: ../variety/VarietyWindow.py:2601
 msgid "Fetched"
-msgstr "获取完毕"
+msgstr "已获取"
 
-#: ../variety/VarietyWindow.py:2554
+#: ../variety/VarietyWindow.py:2652
 msgid "Unsupported source type"
-msgstr ""
+msgstr "不支持的图片源类型"
 
-#: ../variety/VarietyWindow.py:2555 ../variety/VarietyWindow.py:2603
+#: ../variety/VarietyWindow.py:2653 ../variety/VarietyWindow.py:2701
 msgid "Are you running the most recent version of Variety?"
-msgstr ""
+msgstr "你当前运行的是最新版 Variety 吗？"
 
-#: ../variety/VarietyWindow.py:2565
+#: ../variety/VarietyWindow.py:2663
 msgid "New image source added"
-msgstr ""
+msgstr "已添加新的图片源"
 
-#: ../variety/VarietyWindow.py:2567
+#: ../variety/VarietyWindow.py:2665
 msgid "Image source already exists, enabling it"
-msgstr ""
+msgstr "该图片源已存在，已自动启用"
 
-#: ../variety/VarietyWindow.py:2593
+#: ../variety/VarietyWindow.py:2691
 msgid "Fetched and applied"
-msgstr ""
+msgstr "已获取并应用"
 
-#: ../variety/VarietyWindow.py:2598
+#: ../variety/VarietyWindow.py:2696
 msgid "It works!"
-msgstr ""
+msgstr "测试成功！"
 
-#: ../variety/VarietyWindow.py:2598
+#: ../variety/VarietyWindow.py:2696
 msgid "Yay, Variety links work. Great!"
-msgstr ""
+msgstr "太好了，Variety 链接工作正常！"
 
-#: ../variety/VarietyWindow.py:2602
+#: ../variety/VarietyWindow.py:2700
 msgid "Unsupported command"
-msgstr ""
+msgstr "不支持的命令"
 
-#: ../variety/VarietyWindow.py:2607
+#: ../variety/VarietyWindow.py:2705
 msgid "Could not process the given variety:// URL"
-msgstr ""
+msgstr "无法处理给定的 variety:// 链接"
 
-#: ../variety/VarietyWindow.py:2608
+#: ../variety/VarietyWindow.py:2706
 msgid "Run with logging enabled to see details"
-msgstr ""
+msgstr "请启用日志（-v）运行以查看详情"
 
-#: ../variety/VarietyWindow.py:2970
+#: ../variety/VarietyWindow.py:3070
 msgid "Variety: New desktop entry"
-msgstr ""
+msgstr "Variety：已创建新的桌面快捷方式"
 
-#: ../variety/VarietyWindow.py:2972
-msgid ""
-"We created a new desktop entry in ~/.local/share/applications to run Variety"
-" with profile \"{}\". Find it in the application launcher."
-msgstr ""
+#: ../variety/VarietyWindow.py:3072
+msgid "We created a new desktop entry in ~/.local/share/applications to run Variety with profile \"{}\". Find it in the application launcher."
+msgstr "已在 ~/.local/share/applications 中创建新的桌面快捷方式，用于以配置方案“{}”运行 Variety。你可以在应用程序菜单中找到它。"
 
-#: ../variety/VarietyWindow.py:2997
+#: ../variety/VarietyWindow.py:3097
 msgid "Variety: Created autostart desktop entry"
-msgstr ""
+msgstr "Variety：已创建开机自启动项"
 
-#: ../variety/VarietyWindow.py:2999
-msgid ""
-"We created a new desktop entry in ~/.config/autostart. Variety should start "
-"automatically on next login."
-msgstr ""
+#: ../variety/VarietyWindow.py:3099
+msgid "We created a new desktop entry in ~/.config/autostart. Variety should start automatically on next login."
+msgstr "已在 ~/.config/autostart 中创建自启动项。下次登录时 Variety 将自动启动。"
 
-#: ../variety/VarietyWindow.py:3006
+#: ../variety/VarietyWindow.py:3106
 msgid "Could not create autostart entry"
-msgstr ""
+msgstr "无法创建开机自启动项"
 
-#: ../variety/VarietyWindow.py:3008
+#: ../variety/VarietyWindow.py:3108
 msgid ""
 "An error occurred while creating the autostart desktop entry\n"
 "Please run from a terminal with the -v flag and try again."
-msgstr "创建autostart desktop entry错误. 请从控制台重新运行程序（增加-v选项）"
+msgstr ""
+"创建开机自启动项时发生错误。\n"
+"请在终端中使用 -v 参数运行 Variety 后重试。"
 
-#: ../variety/VarietyWindow.py:3073
+#: ../variety/VarietyWindow.py:3173
 msgid "No images"
-msgstr ""
+msgstr "没有图片"
 
-#: ../variety/VarietyWindow.py:3073
+#: ../variety/VarietyWindow.py:3173
 msgid "There are no images in the slideshow folders"
-msgstr ""
+msgstr "幻灯片文件夹中没有图片"
 
 #: ../data/ui/AboutVarietyDialog.ui:9
 msgid "About Variety"
@@ -928,15 +882,15 @@ msgstr "关于 Variety"
 
 #: ../data/ui/AboutVarietyDialog.ui:14
 msgid "Copyright (c) 2012-2026, Peter Levi, James Lu & Variety contributors"
-msgstr ""
+msgstr "Copyright (c) 2012-2026, Peter Levi, James Lu & Variety contributors"
 
 #: ../data/ui/AboutVarietyDialog.ui:15
 msgid "An automatic wallpaper changer, downloader and manager."
-msgstr "一个壁纸自动切换、下载和管理软件。"
+msgstr "一款自动壁纸更换、下载与管理工具。"
 
 #: ../data/ui/AboutVarietyDialog.ui:17
 msgid "https://github.com/varietywalls/variety"
-msgstr ""
+msgstr "https://github.com/varietywalls/variety"
 
 #: ../data/ui/AboutVarietyDialog.ui:18
 msgid ""
@@ -953,89 +907,123 @@ msgid ""
 "# You should have received a copy of the GNU General Public License along\n"
 "# with this program.  If not, see <http://www.gnu.org/licenses/>.\n"
 msgstr ""
+"# Copyright (c) 2012-2026, Peter Levi, James Lu & Variety contributors\n"
+"# This program is free software: you can redistribute it and/or modify it\n"
+"# under the terms of the GNU General Public License version 3, as published\n"
+"# by the Free Software Foundation.\n"
+"#\n"
+"# This program is distributed in the hope that it will be useful, but\n"
+"# WITHOUT ANY WARRANTY; without even the implied warranties of\n"
+"# MERCHANTABILITY, SATISFACTORY QUALITY, or FITNESS FOR A PARTICULAR\n"
+"# PURPOSE.  See the GNU General Public License for more details.\n"
+"#\n"
+"# You should have received a copy of the GNU General Public License along\n"
+"# with this program.  If not, see <http://www.gnu.org/licenses/>.\n"
 
-#: ../data/ui/AddConfigurableDialog.ui:160
+#: ../data/ui/AddConfigurableDialog.ui:160 ../data/ui/AddWallhavenDialog.ui:255
 msgid "Just a moment to check for images"
-msgstr ""
+msgstr "正在检查可用图片，请稍候..."
 
 #: ../data/ui/AddConfigurableDialog.ui:187 ../data/ui/AddFlickrDialog.ui:360
+#: ../data/ui/AddWallhavenDialog.ui:280
 msgid "  "
-msgstr ""
+msgstr "  "
 
 #: ../data/ui/AddFlickrDialog.ui:9
 msgid "Variety - add Flickr as an image source"
-msgstr "Variety - 添加 Flickr 作为图像来源"
+msgstr "Variety - 添加 Flickr 图片源"
+
+#: ../data/ui/AddFlickrDialog.ui:83
+msgid "Flickr"
+msgstr "Flickr"
 
 #: ../data/ui/AddFlickrDialog.ui:101
-msgid ""
-"Please specify the <a href=\"http://flickr.com\">Flickr</a> search criteria."
-" Photos that match all of the chosen criteria will be downloaded. Leave "
-"unneeded criteria empty."
-msgstr "请指定Flickr的搜图规则。所有满足搜图规则的图片将被下载"
+msgid "Please specify the <a href=\"http://flickr.com\">Flickr</a> search criteria. Photos that match all of the chosen criteria will be downloaded. Leave unneeded criteria empty."
+msgstr "请指定 <a href=\"http://flickr.com\">Flickr</a> 搜索条件。符合所有已填条件的照片将被下载，不需要的条件请留空。"
 
 #: ../data/ui/AddFlickrDialog.ui:124
-#: ../data/ui/PreferencesVarietyDialog.ui:1440
+#: ../data/ui/PreferencesVarietyDialog.ui:1716
 msgid "Tags: "
-msgstr "标记： "
+msgstr "标签："
 
 #: ../data/ui/AddFlickrDialog.ui:155
 msgid ""
 "A comma-separated list of tags. A photo has to contain all of them simultaneosly in order to match.\n"
 "Example: yellow,car"
 msgstr ""
-"不同标签用逗号分隔。包括所有标签的图片才可被选中\n"
-"例子: yellow, car"
+"以英文逗号分隔的标签列表。照片必须同时包含所有标签才会匹配。\n"
+"示例：yellow,car"
 
 #: ../data/ui/AddFlickrDialog.ui:171
 msgid "User: "
-msgstr "用户名： "
+msgstr "用户："
 
 #: ../data/ui/AddFlickrDialog.ui:202
 msgid ""
 "Please insert the URL to the user's photostream or to one of their photos.\n"
 "Example: <a href=\"http://www.flickr.com/photos/peter-levi/\">http://www.flickr.com/photos/peter-levi/</a>"
 msgstr ""
+"请输入该用户的照片流链接或其中任意一张照片的链接。\n"
+"示例：<a href=\"http://www.flickr.com/photos/peter-levi/\">http://www.flickr.com/photos/peter-levi/</a>"
 
 #: ../data/ui/AddFlickrDialog.ui:218
 msgid "Group: "
-msgstr "群组： "
+msgstr "群组："
 
 #: ../data/ui/AddFlickrDialog.ui:248
 msgid ""
 "Please insert the group's URL.\n"
 "Example: <a href=\"http://www.flickr.com/groups/wallpapers/\">http://www.flickr.com/groups/wallpapers/</a>"
 msgstr ""
+"请输入该群组的链接。\n"
+"示例：<a href=\"http://www.flickr.com/groups/wallpapers/\">http://www.flickr.com/groups/wallpapers/</a>"
 
 #: ../data/ui/AddFlickrDialog.ui:264
 msgid "Text:"
-msgstr "文本："
+msgstr "关键词："
 
 #: ../data/ui/AddFlickrDialog.ui:295
 msgid ""
 "Free text search in photos' titles, descriptions and tags. Exclude terms by prepending them with -.\n"
 "Example: apple -pie"
 msgstr ""
-"搜索图片标题，描述和标签。 用“-”除去不需要的项\n"
-"例子：apple - pie(搜索苹果图片，但是不要苹果派的图片)"
+"在照片的标题、描述和标签中进行自由文本搜索。在词前加 - 可排除该词。\n"
+"示例：apple -pie"
 
 #: ../data/ui/AddFlickrDialog.ui:334
 msgid "Just a moment to check this search"
-msgstr "稍待片刻"
+msgstr "正在验证此搜索条件，请稍候..."
+
+#: ../data/ui/AddWallhavenDialog.ui:96
+msgid "Instruction"
+msgstr "说明"
+
+#: ../data/ui/AddWallhavenDialog.ui:181
+msgid ""
+"To fetch <b>NSFW</b> images, you can provide your own <a href='https://wallhaven.cc/settings/account'>Wallhaven API key</a>. You need a free Wallhaven account, log in, go to <a href='https://wallhaven.cc/settings/account'>Account Settings</a>, find it under <b>API Key</b>. Without an API key, even if your search shows NSFW images in the browser, Variety will not be able to fetch them. Even with an API key, in order to fetch <b>NSFW</b> images, you need to provide a full search URL, not just keywords. \n"
+"\n"
+"<b>Note: This is a global setting which affects all Wallhaven sources</b>"
+msgstr ""
+"如需获取 <b>NSFW</b> 图片，可填写你自己的 <a href='https://wallhaven.cc/settings/account'>Wallhaven API 密钥</a>。请注册并登录免费的 Wallhaven 账号，前往 <a href='https://wallhaven.cc/settings/account'>账户设置</a>，在 <b>API Key</b> 下找到密钥。未填写 API 密钥时，即使浏览器搜索结果中包含 NSFW 图片，Variety 也无法获取。即使填写了 API 密钥，获取 <b>NSFW</b> 图片仍需提供完整的搜索 URL，而不能仅填关键词。\n"
+"\n"
+"<b>注意：此项为全局设置，会影响所有 Wallhaven 图片源</b>"
+
+#: ../data/ui/AddWallhavenDialog.ui:206
+msgid "API Key:"
+msgstr "API 密钥："
 
 #: ../data/ui/EditFavoriteOperationsDialog.ui:8
 #: ../data/ui/EditFavoriteOperationsDialog.ui:91
 msgid "Copy to Favorites vs. Move to Favorites"
-msgstr ""
+msgstr "“复制到收藏夹”与“移动到收藏夹”规则"
 
 #: ../data/ui/EditFavoriteOperationsDialog.ui:24
 msgid "Reset to Default"
-msgstr "重置为默认值"
+msgstr "恢复默认"
 
 #: ../data/ui/EditFavoriteOperationsDialog.ui:110
-msgid ""
-"Select whether your prefer 'Copy to Favorites' or 'Move to Favorites' in the"
-" menu depending on the image location:"
-msgstr ""
+msgid "Select whether your prefer 'Copy to Favorites' or 'Move to Favorites' in the menu depending on the image location:"
+msgstr "根据图片所在位置，设置菜单中显示“复制到收藏夹”还是“移动到收藏夹”："
 
 #: ../data/ui/EditFavoriteOperationsDialog.ui:155
 msgid ""
@@ -1049,771 +1037,821 @@ msgid ""
 "\t/pics/OrganizedAlbums:Copy\n"
 "\tOthers:Both"
 msgstr ""
+"请每行输入一条规则，格式为 <文件夹>:<Copy、Move 或 Both>，其中“文件夹”可以是 Downloaded、Fetched、Others 或具体的文件夹路径。\n"
+"规则顺序非常重要：显示图片时，列表中第一个包含该图片的文件夹将决定 Variety 菜单里显示哪些操作。“Others”会匹配任意文件，应放在列表末尾。\n"
+"\n"
+"示例：\n"
+"\tDownloaded:Copy\n"
+"\tFetched:Move\n"
+"\t/pics/RandomImages:Move\n"
+"\t/pics/OrganizedAlbums:Copy\n"
+"\tOthers:Both"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:24
+#: ../data/ui/PreferencesVarietyDialog.ui:25
 msgid "seconds"
 msgstr "秒"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:28
-#: ../data/ui/PreferencesVarietyDialog.ui:50
+#: ../data/ui/PreferencesVarietyDialog.ui:29
+#: ../data/ui/PreferencesVarietyDialog.ui:51
 msgid "minutes"
 msgstr "分钟"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:32
-#: ../data/ui/PreferencesVarietyDialog.ui:54
+#: ../data/ui/PreferencesVarietyDialog.ui:33
+#: ../data/ui/PreferencesVarietyDialog.ui:55
 msgid "hours"
 msgstr "小时"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:36
-#: ../data/ui/PreferencesVarietyDialog.ui:58
+#: ../data/ui/PreferencesVarietyDialog.ui:37
+#: ../data/ui/PreferencesVarietyDialog.ui:59
 msgid "days"
 msgstr "天"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:196
-#: ../data/ui/PreferencesVarietyDialog.ui:672
+#: ../data/ui/PreferencesVarietyDialog.ui:198
+#: ../data/ui/PreferencesVarietyDialog.ui:728
 msgid "General"
-msgstr "基本设置"
+msgstr "常规"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:209
+#: ../data/ui/PreferencesVarietyDialog.ui:211
 msgid "Start Variety when the computer starts"
-msgstr "启动时同时启动Variety"
+msgstr "开机时自动启动 Variety"
 
 #: ../data/ui/PreferencesVarietyDialog.ui:236
 msgid "Change wallpaper every "
-msgstr "切换壁纸每 "
+msgstr "定时更换壁纸，每隔 "
 
-#: ../data/ui/PreferencesVarietyDialog.ui:257
-#: ../data/ui/PreferencesVarietyDialog.ui:258
-#: ../data/ui/PreferencesVarietyDialog.ui:275
-#: ../data/ui/PreferencesVarietyDialog.ui:276
+#: ../data/ui/PreferencesVarietyDialog.ui:255
+#: ../data/ui/PreferencesVarietyDialog.ui:256
+#: ../data/ui/PreferencesVarietyDialog.ui:273
+#: ../data/ui/PreferencesVarietyDialog.ui:274
 msgid "Minimum interval is 5 seconds"
-msgstr "最小间隔是5秒"
+msgstr "最小时间间隔为 5 秒"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:303
+#: ../data/ui/PreferencesVarietyDialog.ui:301
 msgid "Change wallpaper on start"
-msgstr "启动时切换壁纸"
+msgstr "启动时更换壁纸"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:390
+#: ../data/ui/PreferencesVarietyDialog.ui:335
+msgid "Use Internet Access"
+msgstr "启用网络连接"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:350
+msgid "Turning off means Variety will not download new images or quotes from online sources, or initiate other internet connections."
+msgstr "关闭后，Variety 将不会从在线来源下载新图片或名言，也不会发起任何其他网络连接。"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:446
 msgid "Enabled"
 msgstr "启用"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:401
+#: ../data/ui/PreferencesVarietyDialog.ui:457
 msgid "Type"
 msgstr "类型"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:412
+#: ../data/ui/PreferencesVarietyDialog.ui:468
 msgid "Location"
 msgstr "位置"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:448
+#: ../data/ui/PreferencesVarietyDialog.ui:504
 msgid "_Add..."
 msgstr "添加(_A)..."
 
-#: ../data/ui/PreferencesVarietyDialog.ui:454
-#: ../data/ui/PreferencesVarietyDialog.ui:455
+#: ../data/ui/PreferencesVarietyDialog.ui:510
+#: ../data/ui/PreferencesVarietyDialog.ui:511
 msgid "Add images, folders or online image sources"
-msgstr "添加图片，文件夹或联机图片源"
+msgstr "添加图片、文件夹或在线图片源"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:467
+#: ../data/ui/PreferencesVarietyDialog.ui:523
 msgid "_Open Folder"
-msgstr ""
+msgstr "打开文件夹(_O)"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:472
-#: ../data/ui/PreferencesVarietyDialog.ui:473
-#: ../data/ui/PreferencesVarietyDialog.ui:491
-#: ../data/ui/PreferencesVarietyDialog.ui:492
+#: ../data/ui/PreferencesVarietyDialog.ui:528
+#: ../data/ui/PreferencesVarietyDialog.ui:529
+#: ../data/ui/PreferencesVarietyDialog.ui:547
+#: ../data/ui/PreferencesVarietyDialog.ui:548
 msgid "Edit the selected source"
-msgstr "编辑被选中的源"
+msgstr "编辑选中的图片源"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:486
+#: ../data/ui/PreferencesVarietyDialog.ui:542
 msgid "_Edit..."
 msgstr "编辑(_E)..."
 
-#: ../data/ui/PreferencesVarietyDialog.ui:505
+#: ../data/ui/PreferencesVarietyDialog.ui:561
 msgid "_Remove..."
-msgstr "删除(_R)..."
+msgstr "移除(_R)..."
 
-#: ../data/ui/PreferencesVarietyDialog.ui:511
-#: ../data/ui/PreferencesVarietyDialog.ui:512
+#: ../data/ui/PreferencesVarietyDialog.ui:567
+#: ../data/ui/PreferencesVarietyDialog.ui:568
 msgid "Remove selected image sources"
-msgstr "删除被选中的图片源"
+msgstr "移除选中的图片源"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:525
+#: ../data/ui/PreferencesVarietyDialog.ui:581
 msgid "_Use"
 msgstr "使用(_U)"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:530
-#: ../data/ui/PreferencesVarietyDialog.ui:531
+#: ../data/ui/PreferencesVarietyDialog.ui:586
+#: ../data/ui/PreferencesVarietyDialog.ui:587
 msgid "Enable the selected sources and disable all others"
-msgstr "启用选中的源同时禁用其他的源。"
+msgstr "仅启用选中的图片源并禁用其他所有来源"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:582
+#: ../data/ui/PreferencesVarietyDialog.ui:638
 msgid "Favorites"
 msgstr "收藏夹"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:606
+#: ../data/ui/PreferencesVarietyDialog.ui:662
 msgid "Copy favorite wallpapers to "
-msgstr "拷贝收藏壁纸到 "
+msgstr "将收藏壁纸复制到 "
 
-#: ../data/ui/PreferencesVarietyDialog.ui:691
-msgid "Filters"
-msgstr "修饰"
+#: ../data/ui/PreferencesVarietyDialog.ui:748
+msgid "Alignment and scaling"
+msgstr "对齐与缩放"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:716
-msgid ""
-"Randomly apply these filters to the displayed wallpapers (thanks to the "
-"wonderful ImageMagick):"
-msgstr "用下面的修饰风格随机应用于当前显示的壁纸（归功于神奇的ImageMagick）："
+#: ../data/ui/PreferencesVarietyDialog.ui:767
+msgid "Auto-rotate the image according to EXIF data"
+msgstr "根据 EXIF 信息自动旋转图片"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:788
-msgid "Quotes"
-msgstr "箴言"
+#: ../data/ui/PreferencesVarietyDialog.ui:790
+msgid "Display mode"
+msgstr "显示模式"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:801
-msgid "Show random wise quotes on the desktop"
-msgstr "在桌面显示随机的智慧箴言"
+#: ../data/ui/PreferencesVarietyDialog.ui:826
+msgid "Description goes here "
+msgstr "此处显示说明 "
 
-#: ../data/ui/PreferencesVarietyDialog.ui:840
-msgid "Text color: "
-msgstr "文字颜色 "
+#: ../data/ui/PreferencesVarietyDialog.ui:845
+msgid "Experimental: Some options may not work well in all desktop environments or multi-monitor configurations."
+msgstr "实验性功能：部分选项在某些桌面环境或多显示器配置下可能表现不佳。"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:869
-msgid "Text font: "
-msgstr "文字字体: "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:913
-msgid "Backdrop color: "
-msgstr "背景色： "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:941
-msgid "Backdrop opacity: "
-msgstr "背景透明度： "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:955
-msgid " Transparent"
-msgstr " 透明"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:986
-msgid "Opaque"
-msgstr "不透明"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1004
-msgid "Draw a text shadow"
-msgstr "显示文字阴影"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1028
-#: ../data/ui/PreferencesVarietyDialog.ui:1777
-msgid "Appearance"
-msgstr "外观"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1059
-msgid "Quotes area width: "
-msgstr "箴言区域宽度 "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1073
-msgid "Narrow "
-msgstr "窄 "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1104
-msgid "Wide"
-msgstr "宽"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1128
-msgid "Horizontal position: "
-msgstr "水平位置 "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1142
-msgid "Left "
-msgstr "左侧 "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1197
-msgid "Vertical position: "
-msgstr "竖直位置 "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1211
-msgid "Top "
-msgstr "顶部 "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1264
-msgid "Placement"
-msgstr "位置"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1298
-msgid "Show quotes from these sources: "
-msgstr "显示箴言从如下源： "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1372
-msgid ""
-"<small><a href='https://github.com/varietywalls/variety/wiki/Plugins'>More "
-"plugins</a></small>"
-msgstr ""
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1391
-msgid "Show only these tags and authors. Leave empty to show random quotes."
-msgstr "仅显示如下标签和作者的，留空则随机显示箴言。"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1453
-msgid "Example: funny, inspirational"
-msgstr "例如：funny, inspirational"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1466
-msgid "Example: Albert Einstein, Voltaire"
-msgstr "例如：Albert Einstein, Voltaire"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1479
-msgid "Authors: "
-msgstr "作者： "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1500
-msgid "Sources and filtering"
-msgstr "源和过滤器"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1526
-msgid "Change quote every "
-msgstr "切换箴言每 "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1547
-#: ../data/ui/PreferencesVarietyDialog.ui:1548
-#: ../data/ui/PreferencesVarietyDialog.ui:1565
-#: ../data/ui/PreferencesVarietyDialog.ui:1566
-msgid "Minimum interval is 10 seconds"
-msgstr "最小间隔为10 秒"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1593
-msgid "Regular change"
-msgstr "切换规则"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1622
-msgid "Clock"
-msgstr "时钟"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1635
-msgid ""
-"Show a nice big digital clock on the desktop, displaying the current time "
-"and date"
-msgstr "显示一个漂亮的大数字时钟，用于显示当前时间和日期。"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1640
-msgid ""
-"To configure the clock's appearance edit the clock_filter property in "
-"Variety's settings file (~/.config/variety/variety.conf). Use the comments "
-"in ~/.config/variety/variety_latest_default.conf as a guide."
-msgstr ""
-"要配置时钟的外观可编辑Variety的配置文件中的clock_filter属性。可以参照~/.config/variety/variety_latest_default.conf中的内容。"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1676
-msgid "Clock font: "
-msgstr "时钟字体： "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1719
-msgid "Date font: "
-msgstr "日期字体： "
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1760
-msgid ""
-"These don't work? <a "
-"href=\"https://answers.launchpad.net/variety/+faq/2138\">Read here</a>. How "
-"to further configure the clock? <a "
-"href=\"https://github.com/varietywalls/variety/wiki/Configuring-the-clock\">Read "
-"here</a>."
-msgstr ""
-
-#: ../data/ui/PreferencesVarietyDialog.ui:1803
+#: ../data/ui/PreferencesVarietyDialog.ui:871
 msgid "Effects"
 msgstr "特效"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:1831
+#: ../data/ui/PreferencesVarietyDialog.ui:894
+msgid "Randomly apply these effects to the displayed wallpapers (thanks to the wonderful ImageMagick):"
+msgstr "随机将以下特效应用到显示的壁纸上（由强大的 ImageMagick 提供支持）："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:963
+msgid "Wallpaper"
+msgstr "壁纸"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:983
+#: ../data/ui/PreferencesVarietyDialog.ui:1795
+msgid "Quotes"
+msgstr "名言"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1002
+msgid "Show random wise quotes on the desktop"
+msgstr "在桌面上随机显示名言警句"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1025
+msgid "Change quote every "
+msgstr "定时更换名言，每隔 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1046
+#: ../data/ui/PreferencesVarietyDialog.ui:1047
+#: ../data/ui/PreferencesVarietyDialog.ui:1064
+#: ../data/ui/PreferencesVarietyDialog.ui:1065
+msgid "Minimum interval is 10 seconds"
+msgstr "最小时间间隔为 10 秒"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1103
+#: ../data/ui/PreferencesVarietyDialog.ui:1857
+msgid "Appearance"
+msgstr "外观"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1129
+msgid "Text color: "
+msgstr "文字颜色："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1158
+msgid "Text font: "
+msgstr "文字字体："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1186
+msgid "Draw a text shadow"
+msgstr "绘制文字阴影"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1220
+msgid "Backdrop color: "
+msgstr "背景颜色："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1248
+msgid "Backdrop opacity: "
+msgstr "背景不透明度："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1261
+msgid " Transparent"
+msgstr " 透明"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1291
+msgid "Opaque"
+msgstr "不透明"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1320
+msgid "Placement"
+msgstr "摆放位置"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1346
+msgid "Horizontal position: "
+msgstr "水平位置："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1359
+msgid "Left "
+msgstr "左 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1408
+msgid "Quotes area width: "
+msgstr "名言区域宽度："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1421
+msgid "Narrow "
+msgstr "窄 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1450
+msgid "Wide"
+msgstr "宽"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1482
+msgid "Vertical position: "
+msgstr "垂直位置："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1495
+msgid "Top "
+msgstr "上 "
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1554
+msgid "Sources and filtering"
+msgstr "来源与筛选"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1582
+msgid "Show quotes from these sources: "
+msgstr "从以下来源显示名言："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1651
+msgid "<small><a href='https://github.com/varietywalls/variety/wiki/Plugins'>More plugins</a></small>"
+msgstr "<small><a href='https://github.com/varietywalls/variety/wiki/Plugins'>更多插件</a></small>"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1668
+msgid "Show only these tags and authors. Leave empty to show random quotes."
+msgstr "仅显示符合以下标签和作者的名言；留空则随机显示。"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1729
+msgid "Example: funny, inspirational"
+msgstr "示例：funny, inspirational"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1742
+msgid "Example: Albert Einstein, Voltaire"
+msgstr "示例：Albert Einstein, Voltaire"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1755
+msgid "Authors: "
+msgstr "作者："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1815
+#: ../data/ui/PreferencesVarietyDialog.ui:2000
+msgid "Clock"
+msgstr "时钟"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1828
+msgid "Show a nice big digital clock on the desktop, displaying the current time and date"
+msgstr "在桌面上显示美观的大号数字时钟，呈现当前时间与日期"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1832
+msgid "To configure the clock's appearance edit the clock_filter property in Variety's settings file (~/.config/variety/variety.conf). Use the comments in ~/.config/variety/variety_latest_default.conf as a guide."
+msgstr "如需自定义时钟外观，请编辑 Variety 配置文件（~/.config/variety/variety.conf）中的 clock_filter 属性，可参考 ~/.config/variety/variety_latest_default.conf 中的注释说明。"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1885
+msgid "Clock font: "
+msgstr "时钟字体："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1927
+msgid "Date font: "
+msgstr "日期字体："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:1966
+msgid "These don't work? <a href=\"https://answers.launchpad.net/variety/+faq/2138\">Read here</a>. How to further configure the clock? <a href=\"https://github.com/varietywalls/variety/wiki/Configuring-the-clock\">Read here</a>."
+msgstr "字体设置不生效？<a href=\"https://answers.launchpad.net/variety/+faq/2138\">查看解答</a>。如何进一步自定义时钟？<a href=\"https://github.com/varietywalls/variety/wiki/Configuring-the-clock\">查看教程</a>。"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:2028
 msgid "Images for slideshow"
-msgstr ""
+msgstr "幻灯片图片来源"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:1853
+#: ../data/ui/PreferencesVarietyDialog.ui:2050
 msgid "Favorite images"
-msgstr ""
+msgstr "收藏夹中的图片"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:1872
+#: ../data/ui/PreferencesVarietyDialog.ui:2069
 msgid "Images in all enabled image sources"
-msgstr ""
+msgstr "所有已启用图片源中的图片"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:1890
+#: ../data/ui/PreferencesVarietyDialog.ui:2087
 msgid "All images in the Downloads folder"
-msgstr ""
+msgstr "“下载”文件夹中的所有图片"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:1915
+#: ../data/ui/PreferencesVarietyDialog.ui:2112
 msgid "Custom folder (includes images in subfolders) "
-msgstr ""
+msgstr "自定义文件夹（包含子文件夹中的图片） "
 
-#: ../data/ui/PreferencesVarietyDialog.ui:1977
+#: ../data/ui/PreferencesVarietyDialog.ui:2174
 msgid "Order of images in slideshow "
-msgstr ""
+msgstr "幻灯片播放顺序 "
 
-#: ../data/ui/PreferencesVarietyDialog.ui:1991
+#: ../data/ui/PreferencesVarietyDialog.ui:2188
 msgid "Random"
-msgstr ""
+msgstr "随机"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:1992
+#: ../data/ui/PreferencesVarietyDialog.ui:2189
 msgid "By name, A to Z"
-msgstr ""
+msgstr "按名称（A 到 Z）"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:1993
+#: ../data/ui/PreferencesVarietyDialog.ui:2190
 msgid "By name, Z to A"
-msgstr ""
+msgstr "按名称（Z 到 A）"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:1994
+#: ../data/ui/PreferencesVarietyDialog.ui:2191
 msgid "By date, oldest first"
-msgstr ""
+msgstr "按日期（从旧到新）"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:1995
+#: ../data/ui/PreferencesVarietyDialog.ui:2192
 msgid "By date, newest first"
-msgstr ""
+msgstr "按日期（从新到旧）"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2027
+#: ../data/ui/PreferencesVarietyDialog.ui:2224
 msgid "Screen"
-msgstr ""
+msgstr "屏幕"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2052
+#: ../data/ui/PreferencesVarietyDialog.ui:2249
 msgid "Run on monitor"
-msgstr ""
+msgstr "运行于显示器"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2088
+#: ../data/ui/PreferencesVarietyDialog.ui:2285
 msgid "Window mode for the slideshow "
-msgstr ""
+msgstr "幻灯片窗口模式 "
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2102
+#: ../data/ui/PreferencesVarietyDialog.ui:2299
 msgid "Fullscreen"
-msgstr ""
+msgstr "全屏"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2103
+#: ../data/ui/PreferencesVarietyDialog.ui:2300
 msgid "Desktop (stays below other windows)"
-msgstr ""
+msgstr "桌面模式（保持在其他窗口下方）"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2104
+#: ../data/ui/PreferencesVarietyDialog.ui:2301
 msgid "Maximized window"
-msgstr ""
+msgstr "最大化窗口"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2105
+#: ../data/ui/PreferencesVarietyDialog.ui:2302
 msgid "Normal window"
-msgstr ""
+msgstr "普通窗口"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2150
+#: ../data/ui/PreferencesVarietyDialog.ui:2347
 msgid "Dynamics"
-msgstr ""
+msgstr "动态效果"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2177
+#: ../data/ui/PreferencesVarietyDialog.ui:2374
 msgid "Interval between image changes "
-msgstr ""
+msgstr "图片切换间隔 "
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2206
+#: ../data/ui/PreferencesVarietyDialog.ui:2403
 msgid " seconds"
-msgstr ""
+msgstr " 秒"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2235
+#: ../data/ui/PreferencesVarietyDialog.ui:2432
 msgid "Quick fade "
-msgstr ""
+msgstr "快速淡入淡出 "
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2265
+#: ../data/ui/PreferencesVarietyDialog.ui:2462
 msgid "Slow fade"
-msgstr ""
+msgstr "缓慢淡入淡出"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2289
+#: ../data/ui/PreferencesVarietyDialog.ui:2486
 msgid "Less zoom"
-msgstr ""
+msgstr "较少缩放"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2318
+#: ../data/ui/PreferencesVarietyDialog.ui:2515
 msgid "More zoom"
-msgstr ""
+msgstr "较多缩放"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2342
+#: ../data/ui/PreferencesVarietyDialog.ui:2539
 msgid "Less pan"
-msgstr ""
+msgstr "较少平移"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2371
+#: ../data/ui/PreferencesVarietyDialog.ui:2568
 msgid "More pan"
-msgstr ""
+msgstr "较多平移"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2395
+#: ../data/ui/PreferencesVarietyDialog.ui:2592
 msgid "Reset to defaults"
-msgstr ""
+msgstr "恢复默认设置"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2429
+#: ../data/ui/PreferencesVarietyDialog.ui:2626
 msgid "Changes on this page take effect after the slideshow is restarted"
-msgstr ""
+msgstr "此页面的更改将在重新启动幻灯片放映后生效"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2442
+#: ../data/ui/PreferencesVarietyDialog.ui:2639
 msgid "Start slideshow now"
-msgstr ""
+msgstr "立即开始幻灯片放映"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2470
+#: ../data/ui/PreferencesVarietyDialog.ui:2667
 msgid "Slideshow"
-msgstr ""
+msgstr "幻灯片"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2497
+#: ../data/ui/PreferencesVarietyDialog.ui:2694
 msgid "Fetch folder"
-msgstr "存放获取图片的文件夹"
+msgstr "获取文件夹"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2520
+#: ../data/ui/PreferencesVarietyDialog.ui:2717
 msgid "Save manually downloaded wallpapers to "
-msgstr "手动保存下载的壁纸到 "
+msgstr "将手动下载的壁纸保存到 "
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2574
+#: ../data/ui/PreferencesVarietyDialog.ui:2771
 msgid "Drag and drop"
-msgstr "拖放"
+msgstr "拖放下载"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2594
+#: ../data/ui/PreferencesVarietyDialog.ui:2791
 msgid ""
 "Variety's icon in the launcher serves as a drop target. Drop any image URL or file on it and it will be saved to your fetch folder. You can then press Next to see it on your desktop.\n"
 "To show the icon in the launcher choose About or Preferences. You may wish to lock it there for easy drag-and-drop access."
 msgstr ""
+"启动器中的 Variety 图标可作为拖放目标。将任意图片链接或文件拖放到图标上，它就会被保存到你的获取文件夹中，随后点击“下一个”即可在桌面上查看。\n"
+"如需在启动器中显示该图标，请打开“关于”或“首选项”，并可将其固定到启动器以方便随时拖放。"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2628
+#: ../data/ui/PreferencesVarietyDialog.ui:2825
 msgid "Clipboard monitoring"
-msgstr "监视剪贴板"
+msgstr "剪贴板监视"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2641
+#: ../data/ui/PreferencesVarietyDialog.ui:2838
 msgid "Monitor clipboard for image URLs and fetch them"
-msgstr "监视剪贴板中图片的URL并获取它们"
+msgstr "监视剪贴板中的图片链接并自动获取"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2663
+#: ../data/ui/PreferencesVarietyDialog.ui:2860
 msgid "But fetch only when the URL host is one of these:"
-msgstr "仅获取下面网站之一的图片"
+msgstr "但仅当链接域名属于以下列表时才获取："
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2728
-msgid "Manual downloading"
-msgstr "手动下载"
+#: ../data/ui/PreferencesVarietyDialog.ui:2925
+msgid "Downloading"
+msgstr "下载"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2748
+#: ../data/ui/PreferencesVarietyDialog.ui:2945
 msgid "When possible use images that:"
-msgstr "用到图片之处："
+msgstr "尽可能使用满足以下条件的图片："
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2784
+#: ../data/ui/PreferencesVarietyDialog.ui:2981
 msgid "Have landscape orientation"
-msgstr "保持景观取向"
+msgstr "横向（横屏）图片"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2809
+#: ../data/ui/PreferencesVarietyDialog.ui:3006
 msgid "Are big at least "
-msgstr "大小至少是 "
+msgstr "尺寸至少达到 "
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2831
+#: ../data/ui/PreferencesVarietyDialog.ui:3028
 msgid "50"
-msgstr ""
+msgstr "50"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2832
+#: ../data/ui/PreferencesVarietyDialog.ui:3029
 msgid "80"
-msgstr ""
+msgstr "80"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2833
+#: ../data/ui/PreferencesVarietyDialog.ui:3030
 msgid "100"
-msgstr ""
+msgstr "100"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2848
+#: ../data/ui/PreferencesVarietyDialog.ui:3045
 msgid "% of the screen resolution"
 msgstr "% 的屏幕分辨率"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2882
+#: ../data/ui/PreferencesVarietyDialog.ui:3079
 msgid "Color"
 msgstr "颜色"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2901
+#: ../data/ui/PreferencesVarietyDialog.ui:3098
 msgid "Are dark or light:"
-msgstr "暗或亮："
+msgstr "深浅色调："
 
 #. Color option - images that are dark or light
-#: ../data/ui/PreferencesVarietyDialog.ui:2923
+#: ../data/ui/PreferencesVarietyDialog.ui:3120
 msgctxt "Color option - images that are dark or light"
 msgid "Dark"
-msgstr "暗色"
+msgstr "深色"
 
 #. Color option - images that are dark or light
-#: ../data/ui/PreferencesVarietyDialog.ui:2924
+#: ../data/ui/PreferencesVarietyDialog.ui:3121
 msgctxt "Color option - images that are dark or light"
 msgid "Light"
-msgstr "加亮"
+msgstr "浅色"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2949
+#: ../data/ui/PreferencesVarietyDialog.ui:3146
 msgid "Contain this color: "
-msgstr "包括该色彩： "
+msgstr "包含此颜色："
 
-#: ../data/ui/PreferencesVarietyDialog.ui:2985
+#: ../data/ui/PreferencesVarietyDialog.ui:3182
 msgid "(Takes effect after some initial searching)"
-msgstr ""
+msgstr "（在初次检索部分图片后生效）"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3024
+#: ../data/ui/PreferencesVarietyDialog.ui:3221
 msgid "Rating"
 msgstr "评分"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3041
+#: ../data/ui/PreferencesVarietyDialog.ui:3238
 msgid "Have EXIF rating at least "
-msgstr ""
+msgstr "EXIF 评分不低于 "
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3064
+#: ../data/ui/PreferencesVarietyDialog.ui:3261
 msgid "1"
-msgstr ""
+msgstr "1"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3065
+#: ../data/ui/PreferencesVarietyDialog.ui:3262
 msgid "2"
-msgstr ""
+msgstr "2"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3066
+#: ../data/ui/PreferencesVarietyDialog.ui:3263
 msgid "3"
-msgstr ""
+msgstr "3"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3067
+#: ../data/ui/PreferencesVarietyDialog.ui:3264
 msgid "4"
-msgstr ""
+msgstr "4"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3068
+#: ../data/ui/PreferencesVarietyDialog.ui:3265
 msgid "5"
-msgstr ""
+msgstr "5"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3104
-msgid "Color and size"
-msgstr "色彩与尺寸"
+#: ../data/ui/PreferencesVarietyDialog.ui:3302
+msgid "Name"
+msgstr "名称"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3131
+#: ../data/ui/PreferencesVarietyDialog.ui:3319
+msgid "Matches RegEx: "
+msgstr "匹配正则表达式："
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3378
+msgid "Filtering"
+msgstr "筛选"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3405
 msgid "Indicator Icon"
-msgstr "指示器图标"
+msgstr "托盘图标"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3154
+#: ../data/ui/PreferencesVarietyDialog.ui:3428
 msgid "Indicator icon:"
-msgstr "指示器图标："
+msgstr "托盘图标："
 
 #. Icon option
-#: ../data/ui/PreferencesVarietyDialog.ui:3170
+#: ../data/ui/PreferencesVarietyDialog.ui:3444
 msgctxt "Icon option"
 msgid "Light"
-msgstr "加亮"
+msgstr "浅色"
 
 #. Icon option
-#: ../data/ui/PreferencesVarietyDialog.ui:3171
+#: ../data/ui/PreferencesVarietyDialog.ui:3445
 msgctxt "Icon option"
 msgid "Dark"
-msgstr "暗色"
+msgstr "深色"
 
 #. Icon option
-#: ../data/ui/PreferencesVarietyDialog.ui:3172
+#: ../data/ui/PreferencesVarietyDialog.ui:3446
 msgctxt "Icon option"
 msgid "Number 1"
-msgstr ""
+msgstr "样式 1"
 
 #. Icon option
-#: ../data/ui/PreferencesVarietyDialog.ui:3173
+#: ../data/ui/PreferencesVarietyDialog.ui:3447
 msgctxt "Icon option"
 msgid "Number 2"
-msgstr ""
+msgstr "样式 2"
 
 #. Icon option
-#: ../data/ui/PreferencesVarietyDialog.ui:3174
+#: ../data/ui/PreferencesVarietyDialog.ui:3448
 msgctxt "Icon option"
 msgid "Number 3"
-msgstr ""
+msgstr "样式 3"
 
 #. Icon option
-#: ../data/ui/PreferencesVarietyDialog.ui:3175
+#: ../data/ui/PreferencesVarietyDialog.ui:3449
 msgctxt "Icon option"
 msgid "Number 4"
-msgstr ""
+msgstr "样式 4"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3176
+#: ../data/ui/PreferencesVarietyDialog.ui:3450
 msgctxt "Icon option"
 msgid "Use current wallpaper"
-msgstr "用当前壁纸"
+msgstr "使用当前壁纸"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3177
+#: ../data/ui/PreferencesVarietyDialog.ui:3451
 msgctxt "Icon option"
 msgid "Custom image..."
-msgstr "定制图片"
+msgstr "自定义图片..."
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3178
+#: ../data/ui/PreferencesVarietyDialog.ui:3452
 msgctxt "Icon option"
 msgid "None"
-msgstr "无"
+msgstr "无（隐藏）"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3195
+#: ../data/ui/PreferencesVarietyDialog.ui:3469
 msgid "Select an icon"
 msgstr "选择图标"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3219
-msgid ""
-"When the icon is hidden, Variety can be controlled from the command line, or"
-" from the launcher quicklist. Run \"variety --help\" to see all available "
-"commands."
-msgstr "当图标隐藏时，可以通过命令或启动器图标的上下文菜单中控制Variety。运行\"variety --help\" 可以看到所有可用的命令。"
+#: ../data/ui/PreferencesVarietyDialog.ui:3493
+msgid "When the icon is hidden, Variety can be controlled from the command line, or from the launcher quicklist. Run \"variety --help\" to see all available commands."
+msgstr "隐藏图标后，仍可通过命令行或启动器图标的右键快捷菜单控制 Variety。运行 \"variety --help\" 可查看所有可用命令。"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3249
+#: ../data/ui/PreferencesVarietyDialog.ui:3523
 msgid "Favorites Operations"
 msgstr "收藏夹操作"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3272
+#: ../data/ui/PreferencesVarietyDialog.ui:3546
 msgid "Favorites operations to show in main menu:"
-msgstr "在主菜单显示收藏夹操作"
+msgstr "在主菜单中显示的收藏夹操作："
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3288
+#: ../data/ui/PreferencesVarietyDialog.ui:3562
 msgid "Copy to Favorites"
-msgstr "拷贝到收藏夹"
+msgstr "复制到收藏夹"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3290
+#: ../data/ui/PreferencesVarietyDialog.ui:3564
 msgid "Both Copy and Move"
-msgstr "拷贝且移动"
+msgstr "同时显示“复制”和“移动”"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3291
+#: ../data/ui/PreferencesVarietyDialog.ui:3565
 msgid "Depends on folder..."
-msgstr "依赖文件夹..."
+msgstr "按文件夹区分..."
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3348
-msgid "Login Screen Support"
-msgstr "登录屏支持"
+#: ../data/ui/PreferencesVarietyDialog.ui:3622
+msgid "Login & Lock Screen Support"
+msgstr "登录界面与锁屏支持"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3370
-msgid ""
-"Make sure the wallpapers set by Variety will be used on the login screen"
-msgstr "确认登录屏壁纸由Variety设置"
+#: ../data/ui/PreferencesVarietyDialog.ui:3644
+msgid "Change lock screen background automatically"
+msgstr "自动同步更换锁屏背景"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3394
-msgid ""
-"<b>Privacy warning:</b> To show your wallpaper LightDM needs read "
-"permissions over the image. With this option on, Variety will copy the "
-"wallpapers to a public folder and change their permissions to make them "
-"readable by all. By default, the folder is ~/Pictures if your home folder in"
-" not encrypted, and /usr/share/backgrounds if it is. Please use with care on"
-" multiuser systems."
-msgstr ""
+#: ../data/ui/PreferencesVarietyDialog.ui:3662
+msgid "Copy wallpapers to a static location (for programs like LightDM that require a static path)"
+msgstr "将壁纸复制到固定位置（适用于 LightDM 等需要固定路径的程序）"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3416
+#: ../data/ui/PreferencesVarietyDialog.ui:3690
 msgid "Copy wallpaper image files to this folder: "
-msgstr "复制壁纸图片到该文件夹： "
+msgstr "将壁纸图片文件复制到此文件夹："
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3443
+#: ../data/ui/PreferencesVarietyDialog.ui:3717
 msgid "Reset to default"
-msgstr "重置为默认设置"
+msgstr "恢复默认"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3458
+#: ../data/ui/PreferencesVarietyDialog.ui:3732
 msgid "Still doesn't work?"
-msgstr "还不能工作？"
+msgstr "仍然无法生效？"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3488
-msgid ""
-"It seems your home folder is encrypted, so using folders inside it will not "
-"work."
-msgstr "貌似你的主文件夹被加密了，因此其中的文件夹不能使用。"
+#: ../data/ui/PreferencesVarietyDialog.ui:3762
+msgid "It seems your home folder is encrypted, so using folders inside it will not work."
+msgstr "检测到你的主文件夹已加密，因此使用主文件夹内的目录将无法生效。"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3509
+#: ../data/ui/PreferencesVarietyDialog.ui:3783
 msgid "You don't have write permissions for this folder."
-msgstr "你没有这个文件夹的写权限："
+msgstr "你没有此文件夹的写入权限。"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3526
-msgid "Permissions do not allow LightDM to read files from this folder."
-msgstr "该文件夹没有赋予LightDM读文件的权限"
+#: ../data/ui/PreferencesVarietyDialog.ui:3800
+msgid "Permissions do not allow world readable access to this folder."
+msgstr "当前权限不允许所有用户读取此文件夹。"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3543
-msgid ""
-"Variety can adjust the permissions, but you will have to provide superuser "
-"privileges."
-msgstr "Variety能够调整权限，但你必须提供超级用户的权限。"
+#: ../data/ui/PreferencesVarietyDialog.ui:3817
+msgid "Variety can adjust the permissions, but you will have to provide superuser privileges."
+msgstr "Variety 可以为你调整权限，但需要提供管理员权限。"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3600
+#: ../data/ui/PreferencesVarietyDialog.ui:3857
+msgid "<b>Privacy warning:</b> To show your wallpaper in a display manager, it may need read permissions to the image. With this option on, Variety will copy the wallpapers to a public folder and change their permissions to make them readable by all. By default, the folder is ~/Pictures if your home folder in not encrypted, and /usr/share/backgrounds if it is. Please use with care on multiuser systems."
+msgstr "<b>隐私警告：</b>要在显示管理器中显示你的壁纸，系统可能需要对该图片的读取权限。启用此选项后，Variety 会将壁纸复制到公共文件夹并修改权限，使所有用户均可读取。默认情况下，主文件夹未加密时使用 ~/Pictures，已加密时使用 /usr/share/backgrounds。在多用户系统上请谨慎使用。"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:3892
 msgid "Customize"
 msgstr "自定义"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3619
-#: ../data/ui/PreferencesVarietyDialog.ui:3865
+#: ../data/ui/PreferencesVarietyDialog.ui:3913
 msgid "Tips and tricks"
-msgstr "提示和窍门"
+msgstr "使用技巧"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3667
-msgid "Recent changes"
-msgstr "最近切换"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:3719
+#: ../data/ui/PreferencesVarietyDialog.ui:3960
+#: ../data/ui/PreferencesVarietyDialog.ui:4156
 msgid "Visit website"
-msgstr "浏览网站"
+msgstr "访问官方网站"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3754
+#: ../data/ui/PreferencesVarietyDialog.ui:3993
+#: ../data/ui/PreferencesVarietyDialog.ui:4189
 msgid "Report a bug or request a feature"
-msgstr "报告BUG或申请特性"
+msgstr "报告问题或提出建议"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3788
-msgid "Send feedback"
-msgstr "发送反馈"
-
-#: ../data/ui/PreferencesVarietyDialog.ui:3821
-#: ../data/ui/PreferencesVarietyDialog.ui:3885
+#: ../data/ui/PreferencesVarietyDialog.ui:4026
+#: ../data/ui/PreferencesVarietyDialog.ui:4222
+#: ../data/ui/PreferencesVarietyDialog.ui:4304
 msgid "Donate to Variety"
-msgstr "捐赠 Variety"
+msgstr "捐赠支持 Variety"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3833
-#: ../data/ui/PreferencesVarietyDialog.ui:3919
+#: ../data/ui/PreferencesVarietyDialog.ui:4038
+#: ../data/ui/PreferencesVarietyDialog.ui:4234
+#: ../data/ui/PreferencesVarietyDialog.ui:4338
 msgid "Donate via PayPal"
-msgstr "通过PayPal捐赠"
+msgstr "通过 PayPal 捐赠"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3903
+#: ../data/ui/PreferencesVarietyDialog.ui:4088
+msgid "Tips"
+msgstr "技巧"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:4109
+msgid "Recent changes"
+msgstr "近期更新"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:4284
+msgid "Changelog"
+msgstr "更新日志"
+
+#: ../data/ui/PreferencesVarietyDialog.ui:4322
 msgid ""
 "I am developing Variety in my spare time, which usually means the late hours after my kids go to bed. Any amount you donate will be appreciated. It will show me Variety is valued by you - the users - and will motivate me to continue working actively on it.\n"
 "\n"
 "Thank you,\n"
 "Peter Levi"
 msgstr ""
+"我在业余时间开发 Variety，通常是在孩子们睡下后的深夜里。无论金额多少，你的每一份捐赠都令我倍感感激——它不仅表明 Variety 得到了用户的认可，也是激励我持续积极维护与开发它的最大动力。\n"
+"\n"
+"衷心感谢，\n"
+"Peter Levi"
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3951
+#: ../data/ui/PreferencesVarietyDialog.ui:4370
 msgid "To donate in Bitcoin, please send to this wallet:"
-msgstr ""
+msgstr "如需通过比特币捐赠，请转账至以下钱包地址："
 
-#: ../data/ui/PreferencesVarietyDialog.ui:3964
+#: ../data/ui/PreferencesVarietyDialog.ui:4383
 msgid "bc1qgxlvmwe2pj5lvku6vm53edes3q7c3ykta7xyu4"
-msgstr ""
+msgstr "bc1qgxlvmwe2pj5lvku6vm53edes3q7c3ykta7xyu4"
 
 #: ../data/ui/PrivacyNoticeDialog.ui:14
 msgid "Variety - Privacy Notice"
-msgstr ""
+msgstr "Variety - 隐私声明"
 
-#: ../data/ui/PrivacyNoticeDialog.ui:45
-msgid "Reject and Quit"
-msgstr ""
-
-#: ../data/ui/PrivacyNoticeDialog.ui:58
-msgid "Accept and Continue"
-msgstr ""
-
-#: ../data/ui/PrivacyNoticeDialog.ui:97
+#: ../data/ui/PrivacyNoticeDialog.ui:64
 msgid "<span font=\"15\" weight=\"bold\">Privacy Notice</span>"
-msgstr ""
+msgstr "<span font=\"15\" weight=\"bold\">隐私声明</span>"
 
 #. Main text for the Privacy Notice dialog
-#: ../data/ui/PrivacyNoticeDialog.ui:124
+#: ../data/ui/PrivacyNoticeDialog.ui:91
 msgid ""
 "Before we start, here are some things you need to be aware of and agree to:\n"
 "\n"
 "<b>Variety is an open-source application, provided as is, without any warranties</b>. By using it, you agree to the terms and conditions of the <a href=\"https://www.gnu.org/licenses/gpl-3.0.en.html\">GNU GPLv3 license</a> under which it is distributed.  \n"
 "\n"
-"<b>Variety is an internet-connected application.</b> With default settings, Variety downloads images from the internet. Web servers it downloads from may collect information about your device, like IP address. Variety does not send any personally identifiable information. By using Variety, you accept its use of internet connectivity. Note that all online image sources can be disabled. \n"
+"<b>Variety is an internet-connected application.</b> With default settings, Variety downloads images from the internet. Web servers it downloads from may collect information about your device, like IP address. Variety does not send any personally identifiable information. By using Variety, you accept its use of internet connectivity. <b>Note that all internet connectivity can be disabled.</b> \n"
 "\n"
 "<b>Variety fetches and applies rate limiting settings defined by the development team.</b> This may affect the rate at which it downloads new images, but it helps ensure Variety can work regardless of how many people are running it. These settings will be downloaded from gist.github.com where we host them.\n"
 "\n"
 "<b>Some image sources require us to track additional information when enabled.</b> For example the terms of <a href=\"https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines\">Unsplash</a> require us to track and report when users download and view images from Unsplash."
 msgstr ""
+"在开始使用之前，请你了解并同意以下事项：\n"
+"\n"
+"<b>Variety 是一款开源软件，按“原样”提供，不附带任何形式的担保</b>。使用本软件即表示你同意其发布所遵循的 <a href=\"https://www.gnu.org/licenses/gpl-3.0.en.html\">GNU GPLv3 许可证</a> 条款与条件。\n"
+"\n"
+"<b>Variety 是一款需要联网的应用程序。</b>在默认设置下，Variety 会从互联网下载图片。提供下载的 Web 服务器可能会收集你的设备信息（例如 IP 地址）。Variety 不会发送任何可识别个人身份的信息。使用 Variety 即表示你同意其使用网络连接。<b>请注意，所有网络连接均可在设置中完全禁用。</b>\n"
+"\n"
+"<b>Variety 会获取并应用开发团队设定的下载速率限制配置。</b>这可能会影响新图片的下载频率，但有助于确保无论有多少用户同时使用，Variety 都能稳定运行。相关配置托管并下载自 gist.github.com。\n"
+"\n"
+"<b>部分图片源在启用后要求统计额外的使用信息。</b>例如，<a href=\"https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines\">Unsplash</a> 的服务条款要求我们在用户下载和浏览 Unsplash 图片时进行统计并上报。"
+
+#: ../data/ui/PrivacyNoticeDialog.ui:128
+msgid ""
+"<b>Use Internet Access:</b>\n"
+"<i>Can be changed later in Preferences</i>"
+msgstr ""
+"<b>启用网络连接：</b>\n"
+"<i>稍后可在“首选项”中更改</i>"
+
+#: ../data/ui/PrivacyNoticeDialog.ui:147
+msgid ""
+"Enabling internet access is highly recommended. Without it, many of the functions Variety provides are disabled. \n"
+"\n"
+"You can change this setting later in Preferences."
+msgstr ""
+"强烈建议启用网络连接。关闭后，Variety 提供的许多在线功能将被禁用。\n"
+"\n"
+"你随时可以在“首选项”中修改此设置。"
+
+#: ../data/ui/PrivacyNoticeDialog.ui:177
+msgid "Reject and Quit"
+msgstr "拒绝并退出"
+
+#: ../data/ui/PrivacyNoticeDialog.ui:192
+msgid "Accept and Continue"
+msgstr "接受并继续"
 
 #: ../data/ui/WelcomeDialog.ui:13 ../data/ui/WelcomeDialog.ui:76
 msgid "Welcome to Variety!"
-msgstr "Variety 欢迎您!"
+msgstr "欢迎使用 Variety！"
 
 #: ../data/ui/WelcomeDialog.ui:38
 msgid "Continue"
 msgstr "继续"
 
 #: ../data/ui/WelcomeDialog.ui:94
-msgid ""
-"Variety is an automatic wallpaper changer. It rotates your desktop wallpaper"
-" on a regular basis using local images or images downloaded from various "
-"online sources. It runs quietly in the background - to control it, click "
-"this icon in your system tray:"
-msgstr ""
+msgid "Variety is an automatic wallpaper changer. It rotates your desktop wallpaper on a regular basis using local images or images downloaded from various online sources. It runs quietly in the background - to control it, click this icon in your system tray:"
+msgstr "Variety 是一款自动壁纸更换工具，可定期使用本地图片或从各大在线图片源下载的壁纸来轮换你的桌面背景。它会在后台安静运行——点击系统托盘中的此图标即可控制："
 
 #: ../data/ui/WelcomeDialog.ui:124
-msgid ""
-"Variety is open-source software, created by Peter Levi, a software developer"
-" from Bulgaria. If you like it, please <a "
-"href=\"https://www.paypal.com/donate/?business=DHQUELMQRQW46&no_recurring=0&item_name=Variety+Wallpaper+Changer&currency_code=EUR\">donate</a>."
-msgstr ""
+msgid "Variety is open-source software, created by Peter Levi, a software developer from Bulgaria. If you like it, please <a href=\"https://www.paypal.com/donate/?business=DHQUELMQRQW46&amp;no_recurring=0&amp;item_name=Variety+Wallpaper+Changer&amp;currency_code=EUR\">donate</a>."
+msgstr "Variety 是一款开源软件，由来自保加利亚的软件开发者 Peter Levi 创建。如果你喜欢它，欢迎<a href=\"https://www.paypal.com/donate/?business=DHQUELMQRQW46&amp;no_recurring=0&amp;item_name=Variety+Wallpaper+Changer&amp;currency_code=EUR\">捐赠支持</a>。"
 
 #: ../data/ui/WelcomeDialog.ui:143
-msgid ""
-"Now please take some time to set your preferences on the following screens."
-msgstr ""
+msgid "Now please take some time to set your preferences on the following screens."
+msgstr "接下来，请花一点时间在后续界面中配置你的偏好设置。"
