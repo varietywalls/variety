@@ -19,6 +19,8 @@ import optparse
 from variety.Util import _, safe_print
 from variety_lib import varietyconfig
 
+LOG_LEVELS = ("debug", "info", "warning", "error", "critical", "none")
+
 
 class VarietyOptionParser(optparse.OptionParser):
     """Override optparse.OptionParser to allow for errors in options without exiting"""
@@ -88,6 +90,18 @@ To set a specific wallpaper: %prog --set /some/local/image.jpg
         default=0,
         help=_(
             "Show logging messages (-vv to -vvvvv will profile various parts of Variety with increasing detail"
+        ),
+    )
+
+    parser.add_option(
+        "--log-level",
+        action="store",
+        dest="log_level",
+        metavar="LEVEL",
+        help=_(
+            "Set the verbosity of log output to one of: debug, info, warning, error, critical, "
+            "or none to disable logging. Applies to both stderr and variety.log. "
+            "Cannot be combined with --verbose."
         ),
     )
 
@@ -267,6 +281,16 @@ To set a specific wallpaper: %prog --set /some/local/image.jpg
     )
 
     options, args = parser.parse_args(arguments)
+
+    if options.log_level is not None:
+        options.log_level = options.log_level.lower()
+        if options.log_level not in LOG_LEVELS:
+            parser.error(
+                _("invalid --log-level value: %s (choose from %s)")
+                % (options.log_level, ", ".join(LOG_LEVELS))
+            )
+        if options.verbose:
+            parser.error(_("options --log-level and --verbose are mutually exclusive"))
 
     if report_errors:
         if (options.next or options.fast_forward) and options.previous:

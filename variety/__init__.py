@@ -129,7 +129,7 @@ def _check_quit():
     Util.start_force_exit_thread(10)
 
 
-def _set_up_logging(verbose):
+def _set_up_logging(verbose, log_level=None):
     # add a handler to prevent basicConfig
     root = logging.getLogger()
     null_handler = logging.NullHandler()
@@ -142,6 +142,7 @@ def _set_up_logging(verbose):
     logger_sh.setFormatter(formatter)
     logger.addHandler(logger_sh)
 
+    logger_file = None
     try:
         logger_file = logging.FileHandler(os.path.join(get_profile_path(), "variety.log"), "w")
         logger_file.setFormatter(formatter)
@@ -168,6 +169,19 @@ def _set_up_logging(verbose):
 
     if verbose >= 3:
         lib_logger.setLevel(logging.DEBUG)
+
+    if log_level is not None:
+        # --log-level explicitly controls all log output (stderr and log file),
+        # overriding the default levels above
+        if log_level == "none":
+            level = logging.CRITICAL + 1
+        else:
+            level = getattr(logging, log_level.upper())
+        logger.setLevel(level)
+        logger_sh.setLevel(level)
+        lib_logger.setLevel(level)
+        if logger_file is not None:
+            logger_file.setLevel(level)
 
 
 def main():
@@ -228,7 +242,7 @@ def main():
     # set up logging
     # set_up_logging must be called after the DBus checks, only by one running instance,
     # or the log file can be corrupted
-    _set_up_logging(options.verbose)
+    _set_up_logging(options.verbose, options.log_level)
     logging.getLogger("variety").info(lambda: "Using profile folder {}".format(get_profile_path()))
 
     if options.verbose >= 3:
